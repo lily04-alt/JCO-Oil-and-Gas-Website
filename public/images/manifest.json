@@ -1,0 +1,615 @@
+{
+  "generated": "2026-11-30",
+  "slots": [
+    {
+      "path": "images/scenes/scene-1.webp",
+      "purpose": "scenes",
+      "subject": "Aerial view of Whiting Refinery, October 2024.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Whiting_Refinery,_October_2024.JPG",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "2560/1280/768 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/scenes/scene-2.webp",
+      "purpose": "scenes",
+      "subject": "Refinery Tanks 1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Refinery_Tanks_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "2560/1280/768 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/scenes/scene-3.webp",
+      "purpose": "scenes",
+      "subject": "Oil Platform Crew Transfer.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Oil_Platform_Crew_Transfer.jpg",
+      "license": "CC0",
+      "targetSize": "2560/1280/768 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/solenoid-valve.webp",
+      "purpose": "equipment",
+      "subject": "Solenoid coil of a pneumatic valve.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Solenoid_coil_of_a_pneumatic_valve.jpg",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/control-valve.webp",
+      "purpose": "equipment",
+      "subject": "Pneumatic Rack and Pinion Actuators.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Pneumatic_Rack_and_Pinion_Actuators.JPG",
+      "license": "CC BY-SA 3.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/pressure-regulator.webp",
+      "purpose": "equipment",
+      "subject": "Pressure-regulator hg.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pressure-regulator_hg.jpg",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/centrifugal-pump.webp",
+      "purpose": "equipment",
+      "subject": "Centrifugal Pump.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Centrifugal_Pump.jpg",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/pneumatic-pump.webp",
+      "purpose": "equipment",
+      "subject": "Membrane pump, polypropylene, 2016-10, pic01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Membrane_pump,_polypropylene,_2016-10,_pic01.jpg",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/fuel-transfer-pump.webp",
+      "purpose": "equipment",
+      "subject": "Internal gear pump (cut-away) (01).JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Internal_gear_pump_(cut-away)_(01).JPG",
+      "license": "CC BY 2.5",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/mechanical-seal.webp",
+      "purpose": "equipment",
+      "subject": "Ultrananocrystalline diamond-coated pump seals.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ultrananocrystalline_diamond-coated_pump_seals.jpg",
+      "license": "Public domain",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/air-compressor.webp",
+      "purpose": "equipment",
+      "subject": "Portable Air Compressor Chaudiere Falls Gatineau; Ottawa (40862447652).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Portable_Air_Compressor_Chaudiere_Falls_Gatineau;_Ottawa_(40862447652).jpg",
+      "license": "CC BY 2.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/diesel-engine.webp",
+      "purpose": "equipment",
+      "subject": "Cummins diesel engine QSK38 (01).JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Cummins_diesel_engine_QSK38_(01).JPG",
+      "license": "CC BY-SA 3.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/industrial-heater.webp",
+      "purpose": "equipment",
+      "subject": "Portable infrared electric heater used on a film set.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Portable_infrared_electric_heater_used_on_a_film_set.jpg",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/hydraulic-hose.webp",
+      "purpose": "equipment",
+      "subject": "Hydraulic Cylinder Hoses.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Hydraulic_Cylinder_Hoses.JPG",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/hose-coupling.webp",
+      "purpose": "equipment",
+      "subject": "Hydraulic hose fittings.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Hydraulic_hose_fittings.JPG",
+      "license": "CC BY-SA 3.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/torque-wrench.webp",
+      "purpose": "equipment",
+      "subject": "Hydraulic-wrench1.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Hydraulic-wrench1.JPG",
+      "license": "CC BY-SA 3.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/cylinder-seal-kit.webp",
+      "purpose": "equipment",
+      "subject": "Oring gr.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Oring_gr.jpg",
+      "license": "CC BY-SA 3.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/pressure-transmitter.webp",
+      "purpose": "equipment",
+      "subject": "Pressure transmitter SIEMENS.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pressure_transmitter_SIEMENS.jpg",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/pressure-gauge.webp",
+      "purpose": "equipment",
+      "subject": "Pressure Gauge.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pressure_Gauge.jpg",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/flow-meter.webp",
+      "purpose": "equipment",
+      "subject": "Automated needle valve with electric actuator.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Automated_needle_valve_with_electric_actuator.jpg",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/level-switch.webp",
+      "purpose": "equipment",
+      "subject": "Float switch on.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Float_switch_on.jpg",
+      "license": "CC BY 3.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/ndt-instrument.webp",
+      "purpose": "equipment",
+      "subject": "Ultrasonic Testing Machine showing readings.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ultrasonic_Testing_Machine_showing_readings.jpg",
+      "license": "CC BY-SA 3.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/gas-detector.webp",
+      "purpose": "equipment",
+      "subject": "Detector for Gas.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Detector_for_Gas.jpg",
+      "license": "CC BY-SA 3.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/smoke-detector.webp",
+      "purpose": "equipment",
+      "subject": "Smoke detector (1).JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Smoke_detector_(1).JPG",
+      "license": "Public domain",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/fire-alarm-panel.webp",
+      "purpose": "equipment",
+      "subject": "Alarm control panel VERS PK4 TRIO-M.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Alarm_control_panel_VERS_PK4_TRIO-M.jpg",
+      "license": "CC0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/atex-fan.webp",
+      "purpose": "equipment",
+      "subject": "Дымосос котельной.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D1%8B%D0%BC%D0%BE%D1%81%D0%BE%D1%81_%D0%BA%D0%BE%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9.JPG",
+      "license": "Public domain",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/cable-gland.webp",
+      "purpose": "equipment",
+      "subject": "Presse-etoupe.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Presse-etoupe.jpg",
+      "license": "Public domain",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/battery-storage.webp",
+      "purpose": "equipment",
+      "subject": "Desert Sunlight Battery Energy Storage System (52945816430).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Desert_Sunlight_Battery_Energy_Storage_System_(52945816430).jpg",
+      "license": "Public domain",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/mechanical-toolset.webp",
+      "purpose": "equipment",
+      "subject": "Mechanic's tool set with three socket wrenches and a variety of sockets from Blackhawk (cropped).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mechanic%27s_tool_set_with_three_socket_wrenches_and_a_variety_of_sockets_from_Blackhawk_(cropped).jpg",
+      "license": "CC BY-SA 3.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/flanges.webp",
+      "purpose": "equipment",
+      "subject": "Haltern am See, Silbersee III, Rohre -- 2025 -- 8555.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Haltern_am_See,_Silbersee_III,_Rohre_--_2025_--_8555.jpg",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/pipe-fittings.webp",
+      "purpose": "equipment",
+      "subject": "Otvod steel.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Otvod_steel.jpg",
+      "license": "CC BY-SA 3.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/camlock-coupling.webp",
+      "purpose": "equipment",
+      "subject": "Camlock type A.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Camlock_type_A.JPG",
+      "license": "CC BY-SA 3.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/line-pipe.webp",
+      "purpose": "equipment",
+      "subject": "STEGAL pipeline construction site Germany.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:STEGAL_pipeline_construction_site_Germany.jpg",
+      "license": "CC0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/lab-equipment.webp",
+      "purpose": "equipment",
+      "subject": "Laboratory equipment.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Laboratory_equipment.jpg",
+      "license": "CC BY 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/welding-equipment.webp",
+      "purpose": "equipment",
+      "subject": "Submerged arc welder.lincoln.triddle.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Submerged_arc_welder.lincoln.triddle.jpg",
+      "license": "Public domain",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/blasting-unit.webp",
+      "purpose": "equipment",
+      "subject": "Sandblasting2.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sandblasting2.jpg",
+      "license": "CC BY-SA 3.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/coating-sprayer.webp",
+      "purpose": "equipment",
+      "subject": "Airbrush or paint spray gun for furniture and wood works.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Airbrush_or_paint_spray_gun_for_furniture_and_wood_works.jpg",
+      "license": "CC BY 2.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/protective-coating.webp",
+      "purpose": "equipment",
+      "subject": "LH2 Tank Construction Update (KSC-20211001-PH-GEB01 0017).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:LH2_Tank_Construction_Update_(KSC-20211001-PH-GEB01_0017).jpg",
+      "license": "Public domain",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/storage-tank.webp",
+      "purpose": "equipment",
+      "subject": "Refinery Tanks 4.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Refinery_Tanks_4.jpg",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/nitrogen-cylinders.webp",
+      "purpose": "equipment",
+      "subject": "A nitrogen gas cylinder with pressure-relief devices.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:A_nitrogen_gas_cylinder_with_pressure-relief_devices.jpg",
+      "license": "CC BY-SA 3.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/cargo-skip.webp",
+      "purpose": "equipment",
+      "subject": "Veliki kontejner za smeće.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Veliki_kontejner_za_sme%C4%87e.jpg",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/porta-cabin.webp",
+      "purpose": "equipment",
+      "subject": "Office Container.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Office_Container.jpg",
+      "license": "CC BY 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/equipment/industrial-chemicals.webp",
+      "purpose": "equipment",
+      "subject": "Galvanized chemical drums.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Galvanized_chemical_drums.jpg",
+      "license": "CC0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/services/procurement.webp",
+      "purpose": "services",
+      "subject": "Small industrial control valve.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Small_industrial_control_valve.jpg",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/services/maintenance.webp",
+      "purpose": "services",
+      "subject": "Moscow, Bolotnaya Embankment, sandblasting granite, compressor Aug 2026 01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Bolotnaya_Embankment,_sandblasting_granite,_compressor_Aug_2026_01.jpg",
+      "license": "CC0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/services/fabrication.webp",
+      "purpose": "services",
+      "subject": "Welding Steel Plate.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Welding_Steel_Plate.JPG",
+      "license": "CC BY-SA 3.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/services/inspection.webp",
+      "purpose": "services",
+      "subject": "Young Engineer at Electrical Substation in Nigeria",
+      "source": "https://www.pexels.com/photo/young-engineer-at-electrical-substation-in-nigeria-33915172/",
+      "license": "Pexels License",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "Black African / Black professionals in PPE (Pexels photograph, reviewed)",
+      "photographer": "snazzy Photography",
+      "status": "final",
+      "upgradeBrief": "Black African NDT technician in PPE performing ultrasonic testing on a pipe weld"
+    },
+    {
+      "path": "images/services/coating.webp",
+      "purpose": "services",
+      "subject": "Moscow, Bolotnaya Embankment, sandblasting granite, Aug 2026 02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Bolotnaya_Embankment,_sandblasting_granite,_Aug_2026_02.jpg",
+      "license": "CC0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/services/logistics.webp",
+      "purpose": "services",
+      "subject": "Alshaheen steel & welding llc steel work image.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Alshaheen_steel_%26_welding_llc_steel_work_image.jpg",
+      "license": "CC0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/markets/oil-gas-operators.webp",
+      "purpose": "markets",
+      "subject": "North Sea Oil Rig (7573694644).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:North_Sea_Oil_Rig_(7573694644).jpg",
+      "license": "CC BY 2.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/markets/oilfield-services.webp",
+      "purpose": "markets",
+      "subject": "Men Wearing Hard Hats and Coveralls",
+      "source": "https://www.pexels.com/photo/men-wearing-hard-hats-and-coveralls-12555018/",
+      "license": "Pexels License",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "Black African / Black professionals in PPE (Pexels photograph, reviewed)",
+      "photographer": "Abasiakan",
+      "status": "final",
+      "upgradeBrief": "Black African oilfield crew in full PPE working with technical equipment"
+    },
+    {
+      "path": "images/markets/refining-petrochem.webp",
+      "purpose": "markets",
+      "subject": "Baton Rouge Refinery Aerial (33297400065).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Baton_Rouge_Refinery_Aerial_(33297400065).jpg",
+      "license": "CC BY-SA 2.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/markets/power-manufacturing.webp",
+      "purpose": "markets",
+      "subject": "Braemar Power Station.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Braemar_Power_Station.jpg",
+      "license": "CC BY-SA 3.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/markets/epc-contractors.webp",
+      "purpose": "markets",
+      "subject": "Pipeline construction in Canada.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pipeline_construction_in_Canada.jpg",
+      "license": "CC BY 2.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/about/procurement.webp",
+      "purpose": "about",
+      "subject": "A Woman in a Hard Hat Looking at a Map",
+      "source": "https://www.pexels.com/photo/a-woman-in-a-hard-hat-looking-at-a-map-11174197/",
+      "license": "Pexels License",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "Black African / Black professionals in PPE (Pexels photograph, reviewed)",
+      "photographer": "TUBARONES PHOTOGRAPHY",
+      "status": "final",
+      "upgradeBrief": "Black African procurement officer reviewing RFQ documents in an office/warehouse, smart PPE"
+    },
+    {
+      "path": "images/about/supplies.webp",
+      "purpose": "about",
+      "subject": "Duisburg, Landschaftspark Duisburg-Nord -- 2020 -- 7824-6.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Duisburg,_Landschaftspark_Duisburg-Nord_--_2020_--_7824-6.jpg",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/about/maintenance.webp",
+      "purpose": "about",
+      "subject": "A Man using a Machine",
+      "source": "https://www.pexels.com/photo/a-man-using-a-machine-9242289/",
+      "license": "Pexels License",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "Black African / Black professionals in PPE (Pexels photograph, reviewed)",
+      "photographer": "Mikhail Nilov",
+      "status": "final",
+      "upgradeBrief": "Black African technician in coveralls, hard hat and gloves servicing a compressor or pump"
+    },
+    {
+      "path": "images/about/fabrication.webp",
+      "purpose": "about",
+      "subject": "Typical Pipe Spool Workshop.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Typical_Pipe_Spool_Workshop.jpg",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/about/inspection.webp",
+      "purpose": "about",
+      "subject": "Refinery Tanks 3.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Refinery_Tanks_3.jpg",
+      "license": "CC BY-SA 4.0",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "No people required",
+      "status": "final"
+    },
+    {
+      "path": "images/about/coordination.webp",
+      "purpose": "about",
+      "subject": "Engineers Looking on Documents",
+      "source": "https://www.pexels.com/photo/engineers-looking-on-documents-8487398/",
+      "license": "Pexels License",
+      "targetSize": "1200/600 px wide WebP",
+      "peopleRepresentation": "Black African / Black professionals in PPE (Pexels photograph, reviewed)",
+      "photographer": "Kindel Media",
+      "status": "final",
+      "upgradeBrief": "Black African project engineers in hard hats and hi-vis reviewing drawings on site"
+    }
+  ]
+}

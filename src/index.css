@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+  html.snap { scroll-snap-type: y proximity; }
+  body { @apply bg-navy-900 font-sans text-navy antialiased; overflow-x: hidden; }
+  ::selection { background: #f2b200; color: #0e2a47; }
+  :focus-visible { outline: 3px solid #f2b200; outline-offset: 3px; border-radius: 4px; }
+  img { max-width: 100%; }
+}
+
+@layer components {
+  .eyebrow { @apply font-mono text-eyebrow uppercase; }
+  .display { @apply font-display font-bold uppercase; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-5 py-3.5 font-sans text-button font-semibold uppercase transition-all duration-300; }
+  .btn-primary { @apply btn bg-flare-orange-dark text-white hover:bg-[#A8410B]; }
+  .btn-ghost-light { @apply btn border border-white/40 bg-white/10 text-white backdrop-blur-md hover:border-white hover:bg-white/20; }
+  .btn-ghost-dark { @apply btn border border-navy/20 bg-white text-navy hover:border-navy hover:bg-navy hover:text-white; }
+  .btn-link { @apply inline-flex items-center gap-1.5 font-sans text-[15px] font-semibold uppercase tracking-[0.06em] text-steel-blue transition-colors hover:text-flare-orange; }
+  .glass-dark { background: linear-gradient(160deg, rgba(8, 27, 48, 0.78), rgba(14, 42, 71, 0.62)); @apply border border-white/10 backdrop-blur-xl; }
+  .glass-light { background: rgba(255, 255, 255, 0.82); @apply border border-white/60 backdrop-blur-xl; }
+  .hairline { background-image: linear-gradient(90deg, rgba(42, 143, 199, 0.0), rgba(42, 143, 199, 0.6), rgba(42, 143, 199, 0)); height: 1px; }
+  .tag { @apply inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 font-mono text-[11px] uppercase tracking-[0.1em]; }
+  .container-x { @apply mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-14; }
+}
+
+/* word mask reveal */
+.mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.mask > span { display: inline-block; will-change: transform; }
+
+/* quote button pulse every ~6s */
+@keyframes quote-pulse {
+  0%, 86%, 100% { box-shadow: 0 0 0 0 rgba(232, 97, 26, 0.0), 0 8px 24px -8px rgba(232, 97, 26, 0.7); }
+  90% { box-shadow: 0 0 0 10px rgba(232, 97, 26, 0.18), 0 8px 30px -6px rgba(232, 97, 26, 0.9); }
+  95% { box-shadow: 0 0 0 18px rgba(232, 97, 26, 0.0), 0 8px 24px -8px rgba(232, 97, 26, 0.7); }
+}
+.quote-pulse { animation: quote-pulse 6s ease-out infinite; }
+
+/* Ken Burns */
+@keyframes kenburns { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.08) translate3d(-1.2%, -0.8%, 0); } }
+.kenburns { animation: kenburns 30s cubic-bezier(.45, .05, .55, .95) infinite alternate; transform-origin: 60% 50%; }
+
+/* HUD line draw */
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.draw { stroke-dasharray: var(--len, 1000); stroke-dashoffset: var(--len, 1000); animation: draw 2.4s cubic-bezier(.65, 0, .35, 1) forwards; animation-delay: var(--d, 0s); }
+
+/* flow pulses on pipe paths */
+@keyframes flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1200; } }
+.flow { stroke-dasharray: 22 1178; animation: flow var(--t, 7s) linear infinite; animation-delay: var(--d, 0s); }
+
+/* sun glint sweep */
+@keyframes glint { 0% { transform: translateX(-60%) skewX(-18deg); opacity: 0; } 15% { opacity: 1; } 55% { opacity: 1; } 75%, 100% { transform: translateX(160%) skewX(-18deg); opacity: 0; } }
+.glint { animation: glint 14s ease-in-out infinite; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 40s linear infinite; transform-box: fill-box; transform-origin: center; }
+.spin-rev { animation: spin-slow 55s linear infinite reverse; transform-box: fill-box; transform-origin: center; }
+
+@keyframes blink { 50% { opacity: 0.25; } }
+.blink { animation: blink 2.4s ease-in-out infinite; }
+
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.float-y { animation: float-y 7s ease-in-out infinite; }
+
+.scrollbar-thin { scrollbar-width: thin; scrollbar-color: rgba(95, 110, 125, .5) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .draw { stroke-dashoffset: 0 !important; }
+  .flow { stroke-dasharray: none; opacity: .35; }
+  .glint { display: none; }
+}

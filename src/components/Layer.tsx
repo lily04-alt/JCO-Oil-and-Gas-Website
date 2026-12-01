@@ -1,0 +1,110 @@
+import { useEffect, useRef, type ReactNode } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowLeft, ChevronRight } from 'lucide-react';
+import { useFocusTrap } from '../lib/hooks';
+
+export interface Crumb { label: string; href?: string }
+
+/** Full-screen view layered over the homepage: own scroll, breadcrumbs, Back control, never a plain background. */
+export default function Layer({ children, crumbs, backLabel = 'Back to Home', backHref = '#/', onBack, tone = 'light', label, routeKey }: {
+  children: ReactNode; crumbs: Crumb[]; backLabel?: string; backHref?: string; onBack?: () => void; tone?: 'light' | 'dark'; label: string; routeKey: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  useEffect(() => { scroller.current?.scrollTo({ top: 0 }); }, [routeKey]);
+  useFocusTrap(ref, true, onBack);
+  const dark = tone === 'dark';
+  return (
+    <motion.div
+      ref={ref}
+      role="dialog"
+      aria-modal="true"
+      aria-label={label}
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 24 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-0 z-40 pt-[68px] sm:pt-20"
+    >
+      <div className={`absolute inset-0 ${dark ? 'bg-navy-950/92' : 'bg-refinery-noon/[.985]'} backdrop-blur-xl`} />
+      <BlueprintBackdrop dark={dark} />
+      <div ref={scroller} className="scrollbar-thin relative h-full overflow-y-auto overscroll-contain">
+        <div className="container-x pb-24 pt-6 sm:pt-8">
+          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <a href={backHref} onClick={(e) => { if (onBack) { e.preventDefault(); onBack(); } }} className={`btn-link ${dark ? '!text-hazard-amber hover:!text-white' : ''}`} data-autofocus>
+              <ArrowLeft className="h-4 w-4" aria-hidden /> {backLabel}
+            </a>
+            <ol className={`flex flex-wrap items-center gap-1 font-mono text-[11.5px] uppercase tracking-[0.1em] ${dark ? 'text-white/60' : 'text-brushed-steel'}`}>
+              {crumbs.map((c, i) => (
+                <li key={i} className="flex items-center gap-1">
+                  {i > 0 && <ChevronRight className="h-3 w-3" aria-hidden />}
+                  {c.href ? <a className="hover:text-flare-orange" href={c.href}>{c.label}</a> : <span aria-current="page" className={dark ? 'text-white' : 'text-navy'}>{c.label}</span>}
+                </li>
+              ))}
+            </ol>
+          </nav>
+          {children}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+export function BlueprintBackdrop({ dark = false }: { dark?: boolean }) {
+  const line = dark ? 'rgba(42,143,199,.10)' : 'rgba(31,78,121,.07)';
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0" style={{ backgroundImage: `linear-gradient(${line} 1px, transparent 1px), linear-gradient(90deg, ${line} 1px, transparent 1px)`, backgroundSize: '32px 32px' }} />
+      <div className="absolute inset-0" style={{ backgroundImage: `linear-gradient(${line} 1px, transparent 1px), linear-gradient(90deg, ${line} 1px, transparent 1px)`, backgroundSize: '160px 160px' }} />
+      <svg className="absolute -right-24 top-24 h-[420px] w-[420px] opacity-60" viewBox="0 0 200 200">
+        <g className="spin-slow" fill="none" stroke={dark ? '#2A8FC7' : '#1F4E79'} strokeOpacity=".22" strokeWidth=".6"><Gear r={70} teeth={18} /></g>
+      </svg>
+      <svg className="absolute -left-16 bottom-10 h-[260px] w-[260px] opacity-60" viewBox="0 0 200 200">
+        <g className="spin-rev" fill="none" stroke={dark ? '#F2B200' : '#5F6E7D'} strokeOpacity=".22" strokeWidth=".7"><Gear r={60} teeth={12} /></g>
+      </svg>
+      <svg className="absolute inset-x-0 bottom-0 h-40 w-full" viewBox="0 0 1600 160" preserveAspectRatio="none">
+        <path d="M0 120 H520 Q540 120 540 100 V70 Q540 50 560 50 H1600" fill="none" stroke={dark ? '#2A8FC7' : '#1F4E79'} strokeOpacity=".18" />
+        <path d="M0 120 H520 Q540 120 540 100 V70 Q540 50 560 50 H1600" fill="none" stroke="#E8611A" strokeWidth="2" className="flow" style={{ ['--t' as string]: '9s' }} />
+      </svg>
+    </div>
+  );
+}
+
+export function Gear({ r, teeth }: { r: number; teeth: number }) {
+  const pts: string[] = [];
+  for (let i = 0; i < teeth * 2; i++) {
+    const a = (i / (teeth * 2)) * Math.PI * 2;
+    const rr = i % 2 ? r : r + 10;
+    const a2 = a + Math.PI / (teeth * 2);
+    pts.push(`${100 + Math.cos(a) * rr},${100 + Math.sin(a) * rr}`, `${100 + Math.cos(a2) * rr},${100 + Math.sin(a2) * rr}`);
+  }
+  return (
+    <>
+      <polygon points={pts.join(' ')} />
+      <circle cx="100" cy="100" r={r * 0.55} />
+      <circle cx="100" cy="100" r={r * 0.18} />
+    </>
+  );
+}
+
+export function SectionTitle({ eyebrow, title, dark }: { eyebrow: string; title: string; dark?: boolean }) {
+  return (
+    <div className="mb-6">
+      <p className={`eyebrow mb-2 ${dark ? 'text-hazard-amber' : 'text-steel-blue'}`}>{eyebrow}</p>
+      <h2 className={`font-display text-[28px] font-bold uppercase leading-none sm:text-[34px] ${dark ? 'text-white' : 'text-navy'}`}>{title}</h2>
+    </div>
+  );
+}
+
+export function ChevronList({ items, dark }: { items: string[]; dark?: boolean }) {
+  return (
+    <ul className="space-y-2.5">
+      {items.map((t) => (
+        <li key={t} className={`flex gap-3 text-[16px] leading-snug ${dark ? 'text-white/85' : 'text-navy/85'}`}>
+          <span className="mt-[7px] h-2 w-2 shrink-0 rotate-45 bg-hazard-amber" aria-hidden />
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}

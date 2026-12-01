@@ -1,0 +1,12 @@
+node_modules
+dist
+.cache
+.env
+.env.*
+!.env.example
+test-results
+playwright-report
+screenshots/raw
+*.local
+screenshots/lh-*.json
+screenshots/*.png

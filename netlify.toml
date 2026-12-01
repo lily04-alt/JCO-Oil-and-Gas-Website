@@ -1,0 +1,7 @@
+# Netlify Git-based deploys. For manual drag-and-drop deploys, upload the dist contents (JCO-Website-Deployment.zip) instead.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

@@ -1,0 +1,504 @@
+{
+ "images/scenes/scene-1.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Aerial_view_of_Whiting_Refinery%2C_October_2024.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Whiting_Refinery,_October_2024.JPG",
+  "license": "CC BY-SA 4.0",
+  "artist": "Pi.1415926535",
+  "title": "Aerial view of Whiting Refinery, October 2024.JPG",
+  "width": 5049
+ },
+ "images/scenes/scene-2.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Refinery_Tanks_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Refinery_Tanks_1.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Carl Young",
+  "title": "Refinery Tanks 1.jpg",
+  "width": 3872
+ },
+ "images/scenes/scene-3.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Oil_Platform_Crew_Transfer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Oil_Platform_Crew_Transfer.jpg",
+  "license": "CC0",
+  "artist": "GuavaTrain",
+  "title": "Oil Platform Crew Transfer.jpg",
+  "width": 4000,
+  "blur": {
+   "left": 0.72,
+   "top": 0.82,
+   "width": 0.14,
+   "height": 0.06
+  },
+  "flop": true
+ },
+ "images/equipment/solenoid-valve.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Solenoid_coil_of_a_pneumatic_valve.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Solenoid_coil_of_a_pneumatic_valve.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Sarah Adrita",
+  "title": "Solenoid coil of a pneumatic valve.jpg",
+  "width": 3006
+ },
+ "images/equipment/control-valve.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Pneumatic_Rack_and_Pinion_Actuators.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Pneumatic_Rack_and_Pinion_Actuators.JPG",
+  "license": "CC BY-SA 3.0",
+  "artist": "Z22",
+  "title": "Pneumatic Rack and Pinion Actuators.JPG",
+  "width": 2952
+ },
+ "images/equipment/pressure-regulator.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Pressure-regulator_hg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressure-regulator_hg.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Hannes Grobe",
+  "title": "Pressure-regulator hg.jpg",
+  "width": 2346
+ },
+ "images/equipment/centrifugal-pump.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Centrifugal_Pump.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Centrifugal_Pump.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Saud",
+  "title": "Centrifugal Pump.jpg",
+  "width": 6000
+ },
+ "images/equipment/pneumatic-pump.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Membrane_pump%2C_polypropylene%2C_2016-10%2C_pic01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Membrane_pump,_polypropylene,_2016-10,_pic01.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Roman Mifek",
+  "title": "Membrane pump, polypropylene, 2016-10, pic01.jpg",
+  "width": 1598
+ },
+ "images/equipment/fuel-transfer-pump.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Internal_gear_pump_%28cut-away%29_%2801%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Internal_gear_pump_(cut-away)_(01).JPG",
+  "license": "CC BY 2.5",
+  "artist": "S.J. de Waard",
+  "title": "Internal gear pump (cut-away) (01).JPG",
+  "width": 2411
+ },
+ "images/equipment/mechanical-seal.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Ultrananocrystalline_diamond-coated_pump_seals.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Ultrananocrystalline_diamond-coated_pump_seals.jpg",
+  "license": "Public domain",
+  "artist": "ENERGY.GOV",
+  "title": "Ultrananocrystalline diamond-coated pump seals.jpg",
+  "width": 2100
+ },
+ "images/equipment/air-compressor.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Portable_Air_Compressor_Chaudiere_Falls_Gatineau%3B_Ottawa_%2840862447652%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Portable_Air_Compressor_Chaudiere_Falls_Gatineau;_Ottawa_(40862447652).jpg",
+  "license": "CC BY 2.0",
+  "artist": "Michel Rathwell from Cornwall, Canada",
+  "title": "Portable Air Compressor Chaudiere Falls Gatineau; Ottawa (40862447652).jpg",
+  "width": 3504
+ },
+ "images/equipment/diesel-engine.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Cummins_diesel_engine_QSK38_%2801%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Cummins_diesel_engine_QSK38_(01).JPG",
+  "license": "CC BY-SA 3.0",
+  "artist": "S.J. de Waard",
+  "title": "Cummins diesel engine QSK38 (01).JPG",
+  "width": 3264
+ },
+ "images/equipment/industrial-heater.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Portable_infrared_electric_heater_used_on_a_film_set.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Portable_infrared_electric_heater_used_on_a_film_set.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Siarhei Besarab",
+  "title": "Portable infrared electric heater used on a film set.jpg",
+  "width": 3440
+ },
+ "images/equipment/hydraulic-hose.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Hydraulic_Cylinder_Hoses.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Hydraulic_Cylinder_Hoses.JPG",
+  "license": "CC BY-SA 4.0",
+  "artist": "TeWeBs",
+  "title": "Hydraulic Cylinder Hoses.JPG",
+  "width": 4352
+ },
+ "images/equipment/hose-coupling.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Hydraulic_hose_fittings.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Hydraulic_hose_fittings.JPG",
+  "license": "CC BY-SA 3.0",
+  "artist": "Jstapko",
+  "title": "Hydraulic hose fittings.JPG",
+  "width": 3648
+ },
+ "images/equipment/torque-wrench.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Hydraulic-wrench1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Hydraulic-wrench1.JPG",
+  "license": "CC BY-SA 3.0",
+  "artist": "User:value-web",
+  "title": "Hydraulic-wrench1.JPG",
+  "width": 1800
+ },
+ "images/equipment/cylinder-seal-kit.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Oring_gr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Oring_gr.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "de:User:Ilja (Gert Wrigge &amp; Ilja Gerhardt)",
+  "title": "Oring gr.jpg",
+  "width": 1000
+ },
+ "images/equipment/pressure-transmitter.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Pressure_transmitter_SIEMENS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressure_transmitter_SIEMENS.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "ZianMan",
+  "title": "Pressure transmitter SIEMENS.jpg",
+  "width": 2499
+ },
+ "images/equipment/pressure-gauge.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Pressure_Gauge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressure_Gauge.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "In Transit",
+  "title": "Pressure Gauge.jpg",
+  "width": 3024
+ },
+ "images/equipment/flow-meter.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Automated_needle_valve_with_electric_actuator.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Automated_needle_valve_with_electric_actuator.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Ie edits",
+  "title": "Automated needle valve with electric actuator.jpg",
+  "width": 3000
+ },
+ "images/equipment/level-switch.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Float_switch_on.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Float_switch_on.jpg",
+  "license": "CC BY 3.0",
+  "artist": "Martin Meise",
+  "title": "Float switch on.jpg",
+  "width": 4000
+ },
+ "images/equipment/ndt-instrument.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Ultrasonic_Testing_Machine_showing_readings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Ultrasonic_Testing_Machine_showing_readings.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Abhijit Nandi",
+  "title": "Ultrasonic Testing Machine showing readings.jpg",
+  "width": 2560
+ },
+ "images/equipment/gas-detector.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Detector_for_Gas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Detector_for_Gas.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Sansumaria at English Wikipedia",
+  "title": "Detector for Gas.jpg",
+  "width": 922
+ },
+ "images/equipment/smoke-detector.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Smoke_detector_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Smoke_detector_(1).JPG",
+  "license": "Public domain",
+  "artist": "Georg Pik",
+  "title": "Smoke detector (1).JPG",
+  "width": 1481
+ },
+ "images/equipment/fire-alarm-panel.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Alarm_control_panel_VERS_PK4_TRIO-M.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Alarm_control_panel_VERS_PK4_TRIO-M.jpg",
+  "license": "CC0",
+  "artist": "Georg Pik",
+  "title": "Alarm control panel VERS PK4 TRIO-M.jpg",
+  "width": 2494
+ },
+ "images/equipment/atex-fan.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/%D0%94%D1%8B%D0%BC%D0%BE%D1%81%D0%BE%D1%81_%D0%BA%D0%BE%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%94%D1%8B%D0%BC%D0%BE%D1%81%D0%BE%D1%81_%D0%BA%D0%BE%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9.JPG",
+  "license": "Public domain",
+  "artist": "Georg Pik",
+  "title": "Дымосос котельной.JPG",
+  "width": 3264
+ },
+ "images/equipment/cable-gland.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Presse-etoupe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Presse-etoupe.jpg",
+  "license": "Public domain",
+  "artist": "1-1111",
+  "title": "Presse-etoupe.jpg",
+  "width": 1541
+ },
+ "images/equipment/battery-storage.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Desert_Sunlight_Battery_Energy_Storage_System_%2852945816430%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Desert_Sunlight_Battery_Energy_Storage_System_(52945816430).jpg",
+  "license": "Public domain",
+  "artist": "blmcalifornia",
+  "title": "Desert Sunlight Battery Energy Storage System (52945816430).jpg",
+  "width": 5472
+ },
+ "images/equipment/mechanical-toolset.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Mechanic%27s_tool_set_with_three_socket_wrenches_and_a_variety_of_sockets_from_Blackhawk_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Mechanic%27s_tool_set_with_three_socket_wrenches_and_a_variety_of_sockets_from_Blackhawk_(cropped).jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "J.C. Fields (Talk) (Uploads)",
+  "title": "Mechanic's tool set with three socket wrenches and a variety of sockets from Blackhawk (cropped).jpg",
+  "width": 1972
+ },
+ "images/equipment/flanges.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Haltern_am_See%2C_Silbersee_III%2C_Rohre_--_2025_--_8555.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Haltern_am_See,_Silbersee_III,_Rohre_--_2025_--_8555.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Dietmar Rabich",
+  "title": "Haltern am See, Silbersee III, Rohre -- 2025 -- 8555.jpg",
+  "width": 6056
+ },
+ "images/equipment/pipe-fittings.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Otvod_steel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Otvod_steel.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Луносвет",
+  "title": "Otvod steel.jpg",
+  "width": 1035
+ },
+ "images/equipment/camlock-coupling.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Camlock_type_A.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Camlock_type_A.JPG",
+  "license": "CC BY-SA 3.0",
+  "artist": "SophiaSME",
+  "title": "Camlock type A.JPG",
+  "width": 2784
+ },
+ "images/equipment/line-pipe.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/STEGAL_pipeline_construction_site_Germany.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:STEGAL_pipeline_construction_site_Germany.jpg",
+  "license": "CC0",
+  "artist": "Thuringius",
+  "title": "STEGAL pipeline construction site Germany.jpg",
+  "width": 4536
+ },
+ "images/equipment/lab-equipment.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Laboratory_equipment.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Laboratory_equipment.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Belikov Maxim",
+  "title": "Laboratory equipment.jpg",
+  "width": 6000
+ },
+ "images/equipment/welding-equipment.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Submerged_arc_welder.lincoln.triddle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Submerged_arc_welder.lincoln.triddle.jpg",
+  "license": "Public domain",
+  "artist": "",
+  "title": "Submerged arc welder.lincoln.triddle.jpg",
+  "width": 1585
+ },
+ "images/equipment/blasting-unit.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Sandblasting2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Sandblasting2.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Stan Zurek",
+  "title": "Sandblasting2.jpg",
+  "width": 1362
+ },
+ "images/equipment/coating-sprayer.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Airbrush_or_paint_spray_gun_for_furniture_and_wood_works.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Airbrush_or_paint_spray_gun_for_furniture_and_wood_works.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Shixart1985",
+  "title": "Airbrush or paint spray gun for furniture and wood works.jpg",
+  "width": 4016
+ },
+ "images/equipment/protective-coating.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/LH2_Tank_Construction_Update_%28KSC-20211001-PH-GEB01_0017%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:LH2_Tank_Construction_Update_(KSC-20211001-PH-GEB01_0017).jpg",
+  "license": "Public domain",
+  "artist": "NASA Kennedy Space Center / NASA/Glenn Benson",
+  "title": "LH2 Tank Construction Update (KSC-20211001-PH-GEB01 0017).jpg",
+  "width": 6720
+ },
+ "images/equipment/storage-tank.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Refinery_Tanks_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Refinery_Tanks_4.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Carl Young",
+  "title": "Refinery Tanks 4.jpg",
+  "width": 3600
+ },
+ "images/equipment/nitrogen-cylinders.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/A_nitrogen_gas_cylinder_with_pressure-relief_devices.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:A_nitrogen_gas_cylinder_with_pressure-relief_devices.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Seaborg",
+  "title": "A nitrogen gas cylinder with pressure-relief devices.jpg",
+  "width": 2592
+ },
+ "images/equipment/cargo-skip.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Veliki_kontejner_za_sme%C4%87e.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Veliki_kontejner_za_sme%C4%87e.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Milicevic01",
+  "title": "Veliki kontejner za smeće.jpg",
+  "width": 2440
+ },
+ "images/equipment/porta-cabin.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Office_Container.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Office_Container.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Adiadrn",
+  "title": "Office Container.jpg",
+  "width": 5472
+ },
+ "images/equipment/industrial-chemicals.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Galvanized_chemical_drums.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Galvanized_chemical_drums.jpg",
+  "license": "CC0",
+  "artist": "Fumikas Sagisavas",
+  "title": "Galvanized chemical drums.jpg",
+  "width": 4000
+ },
+ "images/services/procurement.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Small_industrial_control_valve.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Small_industrial_control_valve.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Bitjungle",
+  "title": "Small industrial control valve.jpg",
+  "width": 2448
+ },
+ "images/services/maintenance.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Moscow%2C_Bolotnaya_Embankment%2C_sandblasting_granite%2C_compressor_Aug_2026_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Moscow,_Bolotnaya_Embankment,_sandblasting_granite,_compressor_Aug_2026_01.jpg",
+  "license": "CC0",
+  "artist": "Retired electrician",
+  "title": "Moscow, Bolotnaya Embankment, sandblasting granite, compressor Aug 2026 01.jpg",
+  "width": 3600
+ },
+ "images/services/fabrication.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Welding_Steel_Plate.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Welding_Steel_Plate.JPG",
+  "license": "CC BY-SA 3.0",
+  "artist": "Kgequipment",
+  "title": "Welding Steel Plate.JPG",
+  "width": 2560
+ },
+ "images/services/inspection.webp": {
+  "url": "https://images.pexels.com/photos/33915172/pexels-photo-33915172.jpeg",
+  "page": "https://www.pexels.com/photo/young-engineer-at-electrical-substation-in-nigeria-33915172/",
+  "license": "Pexels License",
+  "artist": "snazzy Photography",
+  "title": "Young Engineer at Electrical Substation in Nigeria",
+  "width": 0,
+  "aspect": 1.5,
+  "position": "attention",
+  "extendLeft": 0.7
+ },
+ "images/services/coating.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Moscow%2C_Bolotnaya_Embankment%2C_sandblasting_granite%2C_Aug_2026_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Moscow,_Bolotnaya_Embankment,_sandblasting_granite,_Aug_2026_02.jpg",
+  "license": "CC0",
+  "artist": "Retired electrician",
+  "title": "Moscow, Bolotnaya Embankment, sandblasting granite, Aug 2026 02.jpg",
+  "width": 3600
+ },
+ "images/services/logistics.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Alshaheen_steel_%26_welding_llc_steel_work_image.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Alshaheen_steel_%26_welding_llc_steel_work_image.jpg",
+  "license": "CC0",
+  "artist": "Alshaheen steel",
+  "title": "Alshaheen steel & welding llc steel work image.jpg",
+  "width": 1600
+ },
+ "images/markets/oil-gas-operators.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/North_Sea_Oil_Rig_%287573694644%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:North_Sea_Oil_Rig_(7573694644).jpg",
+  "license": "CC BY 2.0",
+  "artist": "Gary Bembridge from London, UK",
+  "title": "North Sea Oil Rig (7573694644).jpg",
+  "width": 4896
+ },
+ "images/markets/oilfield-services.webp": {
+  "url": "https://images.pexels.com/photos/12555018/pexels-photo-12555018.jpeg",
+  "page": "https://www.pexels.com/photo/men-wearing-hard-hats-and-coveralls-12555018/",
+  "license": "Pexels License",
+  "artist": "Abasiakan",
+  "title": "Men Wearing Hard Hats and Coveralls",
+  "width": 0,
+  "blur": {
+   "left": 0.475,
+   "top": 0.85,
+   "width": 0.08,
+   "height": 0.08
+  }
+ },
+ "images/markets/refining-petrochem.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Baton_Rouge_Refinery_Aerial_%2833297400065%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Baton_Rouge_Refinery_Aerial_(33297400065).jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "formulanone from Huntsville, United States",
+  "title": "Baton Rouge Refinery Aerial (33297400065).jpg",
+  "width": 2400
+ },
+ "images/markets/power-manufacturing.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Braemar_Power_Station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Braemar_Power_Station.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Steven Bradley",
+  "title": "Braemar Power Station.jpg",
+  "width": 3504
+ },
+ "images/markets/epc-contractors.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Pipeline_construction_in_Canada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Pipeline_construction_in_Canada.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Jason Woodhead",
+  "title": "Pipeline construction in Canada.jpg",
+  "width": 4000
+ },
+ "images/about/procurement.webp": {
+  "url": "https://images.pexels.com/photos/11174197/pexels-photo-11174197.jpeg",
+  "page": "https://www.pexels.com/photo/a-woman-in-a-hard-hat-looking-at-a-map-11174197/",
+  "license": "Pexels License",
+  "artist": "TUBARONES PHOTOGRAPHY",
+  "title": "A Woman in a Hard Hat Looking at a Map",
+  "width": 0
+ },
+ "images/about/supplies.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Duisburg%2C_Landschaftspark_Duisburg-Nord_--_2020_--_7824-6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Duisburg,_Landschaftspark_Duisburg-Nord_--_2020_--_7824-6.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Dietmar Rabich",
+  "title": "Duisburg, Landschaftspark Duisburg-Nord -- 2020 -- 7824-6.jpg",
+  "width": 6665
+ },
+ "images/about/maintenance.webp": {
+  "url": "https://images.pexels.com/photos/9242289/pexels-photo-9242289.jpeg",
+  "page": "https://www.pexels.com/photo/a-man-using-a-machine-9242289/",
+  "license": "Pexels License",
+  "artist": "Mikhail Nilov",
+  "title": "A Man using a Machine",
+  "width": 0
+ },
+ "images/about/fabrication.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Typical_Pipe_Spool_Workshop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Typical_Pipe_Spool_Workshop.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Belle Tong",
+  "title": "Typical Pipe Spool Workshop.jpg",
+  "width": 4128
+ },
+ "images/about/inspection.webp": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Refinery_Tanks_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Refinery_Tanks_3.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Carl Young",
+  "title": "Refinery Tanks 3.jpg",
+  "width": 3831
+ },
+ "images/about/coordination.webp": {
+  "url": "https://images.pexels.com/photos/8487398/pexels-photo-8487398.jpeg",
+  "page": "https://www.pexels.com/photo/engineers-looking-on-documents-8487398/",
+  "license": "Pexels License",
+  "artist": "Kindel Media",
+  "title": "Engineers Looking on Documents",
+  "width": 0,
+  "blur": {
+   "left": 0.765,
+   "top": 0.86,
+   "width": 0.085,
+   "height": 0.075
+  }
+ }
+}
