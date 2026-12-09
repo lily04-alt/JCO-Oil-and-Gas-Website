@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useRef, useState, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, Paperclip, AlertTriangle, X, MapPin, Mail, Phone } from 'lucide-react';
 import { markets } from '../data/markets';
@@ -13,6 +13,8 @@ const MAX_TOTAL_MB = 20;
 const ACCEPT = '.pdf,.xlsx,.xls,.docx,.doc,.png,.jpg,.jpeg,.webp';
 
 type Data = Record<string, string>;
+/** id prefix so the same form can appear on the homepage and the quote page without duplicate ids */
+const Pfx = createContext('');
 const STEPS = [
   { id: 'contact', title: 'Contact', fields: ['name', 'company', 'jobTitle', 'email', 'phone'] },
   { id: 'enquiry', title: 'Enquiry', fields: ['enquiryType', 'industry'] },
@@ -36,9 +38,10 @@ function validate(d: Data, field: string): string | null {
   }
 }
 
-export default function Quote({ onClose }: { onClose: () => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useFocusTrap(ref, true, onClose);
+/** The four-step RFQ form. Used on #/quote and in the homepage enquiry section (prefix keeps ids unique). */
+export function QuoteForm({ prefix = '', onDone }: { prefix?: string; onDone?: () => void }) {
+  const P = prefix;
+  const [hp, setHp] = useState(''); // honeypot: real people never fill this hidden field
   const [step, setStep] = useState(0);
   const [d, setD] = useState<Data>({ enquiryType: '', industry: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -53,7 +56,7 @@ export default function Quote({ onClose }: { onClose: () => void }) {
     STEPS[i].fields.forEach((f) => { const e = validate(d, f); if (e) errs[f] = e; });
     setErrors(errs);
     if (Object.keys(errs).length) {
-      requestAnimationFrame(() => document.getElementById(`f-${Object.keys(errs)[0]}`)?.focus());
+      requestAnimationFrame(() => document.getElementById(`${P}f-${Object.keys(errs)[0]}`)?.focus());
       return false;
     }
     return true;
@@ -78,6 +81,7 @@ export default function Quote({ onClose }: { onClose: () => void }) {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!checkStep(step)) return;
+    if (hp) { setStatus('success'); return; } // spam bot: pretend success, send nothing
     if (!endpoint) {
       const href = `mailto:${company.salesEmail}?subject=${encodeURIComponent(`RFQ: ${d.enquiryType} · ${d.company}`)}&body=${encodeURIComponent(summary())}`;
       window.location.href = href;
@@ -88,14 +92,125 @@ export default function Quote({ onClose }: { onClose: () => void }) {
     try {
       const fd = new FormData();
       Object.entries(d).forEach(([k, v]) => fd.append(k, v));
+      fd.append('_subject', `JCO website RFQ: ${d.enquiryType} · ${d.company}`);
       files.forEach((f) => fd.append('attachments', f));
-      const r = await fetch(endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+      // VITE_FORM_ENDPOINT=netlify → Netlify Forms (form "rfq", declared in index.html); otherwise a Formspree-style URL
+      const netlify = endpoint === 'netlify';
+      if (netlify) fd.append('form-name', 'rfq');
+      const r = await fetch(netlify ? '/' : endpoint, { method: 'POST', body: fd, headers: netlify ? {} : { Accept: 'application/json' } });
       setStatus(r.ok ? 'success' : 'error');
     } catch { setStatus('error'); }
   };
 
   const done = status === 'success' || status === 'mailto';
+  const reset = () => { setD({ enquiryType: '', industry: '' }); setFiles([]); setStep(0); setStatus('idle'); };
 
+  return (
+    <Pfx.Provider value={P}>
+              {done ? (
+                <div className="py-8 text-center" role="status" aria-live="polite">
+                  <CheckCircle2 className="mx-auto h-14 w-14 text-flare-orange" aria-hidden />
+                  <h2 className="mt-4 font-display text-[32px] font-bold uppercase text-navy">{status === 'success' ? 'Enquiry received' : 'Your email is ready to send'}</h2>
+                  <p className="mx-auto mt-3 max-w-[460px] text-[16px] text-navy/80">
+                    {status === 'success' ? 'Thank you. The JCO team will review your requirement and respond by email.' : 'We opened your email app with your enquiry pre-filled. Please press send, and attach any RFQ/MTO files to that email.'}
+                  </p>
+                  {onDone
+                    ? <a href="#/" onClick={(e) => { e.preventDefault(); onDone(); }} className="btn-ghost-dark mt-8">← Back to Home</a>
+                    : <button type="button" onClick={reset} className="btn-ghost-dark mt-8">Send another enquiry</button>}
+                </div>
+              ) : (
+                <form noValidate onSubmit={submit} data-wa-avoid>
+                  <div aria-hidden="true" className="hidden"><label htmlFor={P + 'f-website'}>Leave this field empty</label><input id={P + 'f-website'} name="_gotcha" type="text" tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} /></div>
+                  <ol className="mb-7 grid grid-cols-4 gap-2" aria-label="Form progress">
+                    {STEPS.map((s, i) => (
+                      <li key={s.id} aria-current={i === step ? 'step' : undefined}>
+                        <span className={`block h-1 rounded-full ${i <= step ? 'bg-flare-orange' : 'bg-cloud-steel'}`} />
+                        <span className={`mt-2 hidden font-mono text-[10.5px] uppercase tracking-[0.1em] sm:block ${i === step ? 'text-navy' : 'text-brushed-steel'}`}>0{i + 1} {s.title}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <h2 className="mb-5 font-display text-[26px] font-bold uppercase text-navy">Step {step + 1}: {STEPS[step].title}</h2>
+
+                  {step === 0 && (
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <Field id="name" label="Full name" req error={errors.name}><input id={P + 'f-name'} autoComplete="name" value={d.name || ''} onChange={(e) => set('name', e.target.value)} {...aria('name', errors, P)} className={inputCls(errors.name)} /></Field>
+                      <Field id="company" label="Company" req error={errors.company}><input id={P + 'f-company'} autoComplete="organization" value={d.company || ''} onChange={(e) => set('company', e.target.value)} {...aria('company', errors, P)} className={inputCls(errors.company)} /></Field>
+                      <Field id="jobTitle" label="Job title"><input id={P + 'f-jobTitle'} autoComplete="organization-title" value={d.jobTitle || ''} onChange={(e) => set('jobTitle', e.target.value)} className={inputCls()} /></Field>
+                      <Field id="email" label="Email" req error={errors.email}><input id={P + 'f-email'} type="email" autoComplete="email" value={d.email || ''} onChange={(e) => set('email', e.target.value)} {...aria('email', errors, P)} className={inputCls(errors.email)} /></Field>
+                      <Field id="phone" label="Phone / WhatsApp" error={errors.phone} className="sm:col-span-2"><input id={P + 'f-phone'} type="tel" autoComplete="tel" placeholder="+234" value={d.phone || ''} onChange={(e) => set('phone', e.target.value)} {...aria('phone', errors, P)} className={inputCls(errors.phone)} /></Field>
+                    </div>
+                  )}
+                  {step === 1 && (
+                    <div className="space-y-6">
+                      <Choice id="enquiryType" label="Enquiry type" options={ENQUIRY_TYPES} value={d.enquiryType} onChange={(v) => set('enquiryType', v)} error={errors.enquiryType} />
+                      <Choice id="industry" label="Industry" options={INDUSTRIES} value={d.industry} onChange={(v) => set('industry', v)} error={errors.industry} />
+                    </div>
+                  )}
+                  {step === 2 && (
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <Field id="description" label="Item / service description" req error={errors.description} className="sm:col-span-2"><textarea id={P + 'f-description'} rows={4} value={d.description || ''} onChange={(e) => set('description', e.target.value)} {...aria('description', errors, P)} className={inputCls(errors.description)} placeholder="e.g. 2” solenoid valves, 24 VDC, stainless body, for fuel service" /></Field>
+                      <Field id="specs" label="Part numbers / specifications" className="sm:col-span-2"><textarea id={P + 'f-specs'} rows={2} value={d.specs || ''} onChange={(e) => set('specs', e.target.value)} className={inputCls()} /></Field>
+                      <Field id="quantity" label="Quantity & unit"><input id={P + 'f-quantity'} value={d.quantity || ''} onChange={(e) => set('quantity', e.target.value)} placeholder="e.g. 12 pcs" className={inputCls()} /></Field>
+                      <Field id="standards" label="Required standards"><input id={P + 'f-standards'} value={d.standards || ''} onChange={(e) => set('standards', e.target.value)} placeholder="e.g. ATEX, API 6D" className={inputCls()} /></Field>
+                      <Field id="deliveryDate" label="Required delivery date" error={errors.deliveryDate}><input id={P + 'f-deliveryDate'} type="date" value={d.deliveryDate || ''} onChange={(e) => set('deliveryDate', e.target.value)} {...aria('deliveryDate', errors, P)} className={inputCls(errors.deliveryDate)} /></Field>
+                      <Field id="deliveryLocation" label="Delivery location"><input id={P + 'f-deliveryLocation'} value={d.deliveryLocation || ''} onChange={(e) => set('deliveryLocation', e.target.value)} placeholder="e.g. Onne, Rivers State" className={inputCls()} /></Field>
+                    </div>
+                  )}
+                  {step === 3 && (
+                    <div className="space-y-5">
+                      <div>
+                        <span className="mb-2 block text-[14px] font-semibold text-navy">Attachments <span className="font-normal text-brushed-steel">(RFQ, MTO, datasheets, drawings · PDF/XLSX/DOCX/images · max {MAX_FILE_MB} MB each)</span></span>
+                        <label htmlFor={P + 'f-files'} className="flex cursor-pointer items-center gap-3 rounded-[4px] border-2 border-dashed border-cloud-steel bg-white/70 px-4 py-5 text-[15px] text-navy transition hover:border-blueprint-cyan focus-within:border-blueprint-cyan">
+                          <Paperclip className="h-5 w-5 text-blueprint-cyan" aria-hidden /> Choose files or drop them here
+                          <input id={P + 'f-files'} type="file" multiple accept={ACCEPT} onChange={(e) => addFiles(e.target.files)} className="sr-only" />
+                        </label>
+                        {fileErr && <p className="mt-2 text-[14px] text-[#B42318]" role="alert">{fileErr}</p>}
+                        {!!files.length && (
+                          <ul className="mt-3 space-y-1.5">
+                            {files.map((f, i) => (
+                              <li key={i} className="flex items-center justify-between rounded-[3px] bg-white px-3 py-2 text-[14px] text-navy">
+                                <span className="truncate">{f.name} <span className="text-brushed-steel">· {(f.size / 1024 / 1024).toFixed(1)} MB</span></span>
+                                <button type="button" onClick={() => setFiles(files.filter((_, k) => k !== i))} aria-label={`Remove ${f.name}`} className="p-1 text-brushed-steel hover:text-[#B42318]"><X className="h-4 w-4" /></button>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {!endpoint && !!files.length && <p className="mt-2 text-[13px] text-brushed-steel">Your enquiry will open in your email app. Please attach these files to that email before sending.</p>}
+                      </div>
+                      <Field id="message" label="Message"><textarea id={P + 'f-message'} rows={4} value={d.message || ''} onChange={(e) => set('message', e.target.value)} className={inputCls()} /></Field>
+                      <div>
+                        <label className="flex items-start gap-3 text-[15px] text-navy">
+                          <input id={P + 'f-consent'} type="checkbox" checked={d.consent === 'yes'} onChange={(e) => set('consent', e.target.checked ? 'yes' : '')} {...aria('consent', errors, P)} className="mt-1 h-5 w-5 accent-flare-orange" />
+                          I agree that JCO Oil and Gas Services Limited may use these details to respond to this enquiry.
+                        </label>
+                        {errors.consent && <p id={P + 'e-consent'} className="mt-1.5 text-[14px] text-[#B42318]">{errors.consent}</p>}
+                      </div>
+                    </div>
+                  )}
+
+                  {status === 'error' && (
+                    <p role="alert" className="mt-5 flex items-start gap-2 rounded-[3px] bg-[#FEF3F2] px-4 py-3 text-[14.5px] text-[#B42318]"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> We couldn’t send your enquiry. Please try again or email {company.email}.</p>
+                  )}
+
+                  <div data-wa-avoid className="mt-8 flex items-center justify-between gap-3">
+                    {step > 0 ? <button type="button" onClick={() => setStep(step - 1)} className="btn-ghost-dark"><ArrowLeft className="h-4 w-4" aria-hidden /> Previous</button> : <span />}
+                    {step < STEPS.length - 1 ? (
+                      <button type="button" onClick={() => checkStep(step) && setStep(step + 1)} className="btn-primary">Continue <ArrowRight className="h-4 w-4" aria-hidden /></button>
+                    ) : (
+                      <button type="submit" disabled={status === 'sending'} className="btn-primary disabled:opacity-70">
+                        {status === 'sending' ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Sending…</> : <>Submit Enquiry <ArrowRight className="h-4 w-4" aria-hidden /></>}
+                      </button>
+                    )}
+                  </div>
+                </form>
+              )}
+    </Pfx.Provider>
+  );
+}
+
+export default function Quote({ onClose }: { onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useFocusTrap(ref, true, onClose);
   return (
     <motion.div ref={ref} role="dialog" aria-modal="true" aria-labelledby="quote-title" className="fixed inset-0 z-[45] pt-[68px] sm:pt-20"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
@@ -116,100 +231,7 @@ export default function Quote({ onClose }: { onClose: () => void }) {
             </div>
 
             <div className="glass-light rounded-[6px] p-5 shadow-panel sm:p-8">
-              {done ? (
-                <div className="py-8 text-center" role="status" aria-live="polite">
-                  <CheckCircle2 className="mx-auto h-14 w-14 text-flare-orange" aria-hidden />
-                  <h2 className="mt-4 font-display text-[32px] font-bold uppercase text-navy">{status === 'success' ? 'Enquiry received' : 'Your email is ready to send'}</h2>
-                  <p className="mx-auto mt-3 max-w-[460px] text-[16px] text-navy/80">
-                    {status === 'success' ? 'Thank you. The JCO team will review your requirement and respond by email.' : 'We opened your email app with your enquiry pre-filled. Please press send, and attach any RFQ/MTO files to that email.'}
-                  </p>
-                  <a href="#/" onClick={(e) => { e.preventDefault(); onClose(); }} className="btn-ghost-dark mt-8">← Back to Home</a>
-                </div>
-              ) : (
-                <form noValidate onSubmit={submit}>
-                  <ol className="mb-7 grid grid-cols-4 gap-2" aria-label="Form progress">
-                    {STEPS.map((s, i) => (
-                      <li key={s.id} aria-current={i === step ? 'step' : undefined}>
-                        <span className={`block h-1 rounded-full ${i <= step ? 'bg-flare-orange' : 'bg-cloud-steel'}`} />
-                        <span className={`mt-2 hidden font-mono text-[10.5px] uppercase tracking-[0.1em] sm:block ${i === step ? 'text-navy' : 'text-brushed-steel'}`}>0{i + 1} {s.title}</span>
-                      </li>
-                    ))}
-                  </ol>
-                  <h2 className="mb-5 font-display text-[26px] font-bold uppercase text-navy">Step {step + 1}: {STEPS[step].title}</h2>
-
-                  {step === 0 && (
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <Field id="name" label="Full name" req error={errors.name}><input id="f-name" autoComplete="name" value={d.name || ''} onChange={(e) => set('name', e.target.value)} {...aria('name', errors)} className={inputCls(errors.name)} /></Field>
-                      <Field id="company" label="Company" req error={errors.company}><input id="f-company" autoComplete="organization" value={d.company || ''} onChange={(e) => set('company', e.target.value)} {...aria('company', errors)} className={inputCls(errors.company)} /></Field>
-                      <Field id="jobTitle" label="Job title"><input id="f-jobTitle" autoComplete="organization-title" value={d.jobTitle || ''} onChange={(e) => set('jobTitle', e.target.value)} className={inputCls()} /></Field>
-                      <Field id="email" label="Email" req error={errors.email}><input id="f-email" type="email" autoComplete="email" value={d.email || ''} onChange={(e) => set('email', e.target.value)} {...aria('email', errors)} className={inputCls(errors.email)} /></Field>
-                      <Field id="phone" label="Phone / WhatsApp" error={errors.phone} className="sm:col-span-2"><input id="f-phone" type="tel" autoComplete="tel" placeholder="+234" value={d.phone || ''} onChange={(e) => set('phone', e.target.value)} {...aria('phone', errors)} className={inputCls(errors.phone)} /></Field>
-                    </div>
-                  )}
-                  {step === 1 && (
-                    <div className="space-y-6">
-                      <Choice id="enquiryType" label="Enquiry type" options={ENQUIRY_TYPES} value={d.enquiryType} onChange={(v) => set('enquiryType', v)} error={errors.enquiryType} />
-                      <Choice id="industry" label="Industry" options={INDUSTRIES} value={d.industry} onChange={(v) => set('industry', v)} error={errors.industry} />
-                    </div>
-                  )}
-                  {step === 2 && (
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <Field id="description" label="Item / service description" req error={errors.description} className="sm:col-span-2"><textarea id="f-description" rows={4} value={d.description || ''} onChange={(e) => set('description', e.target.value)} {...aria('description', errors)} className={inputCls(errors.description)} placeholder="e.g. 2” solenoid valves, 24 VDC, stainless body, for fuel service" /></Field>
-                      <Field id="specs" label="Part numbers / specifications" className="sm:col-span-2"><textarea id="f-specs" rows={2} value={d.specs || ''} onChange={(e) => set('specs', e.target.value)} className={inputCls()} /></Field>
-                      <Field id="quantity" label="Quantity & unit"><input id="f-quantity" value={d.quantity || ''} onChange={(e) => set('quantity', e.target.value)} placeholder="e.g. 12 pcs" className={inputCls()} /></Field>
-                      <Field id="standards" label="Required standards"><input id="f-standards" value={d.standards || ''} onChange={(e) => set('standards', e.target.value)} placeholder="e.g. ATEX, API 6D" className={inputCls()} /></Field>
-                      <Field id="deliveryDate" label="Required delivery date" error={errors.deliveryDate}><input id="f-deliveryDate" type="date" value={d.deliveryDate || ''} onChange={(e) => set('deliveryDate', e.target.value)} {...aria('deliveryDate', errors)} className={inputCls(errors.deliveryDate)} /></Field>
-                      <Field id="deliveryLocation" label="Delivery location"><input id="f-deliveryLocation" value={d.deliveryLocation || ''} onChange={(e) => set('deliveryLocation', e.target.value)} placeholder="e.g. Onne, Rivers State" className={inputCls()} /></Field>
-                    </div>
-                  )}
-                  {step === 3 && (
-                    <div className="space-y-5">
-                      <div>
-                        <span className="mb-2 block text-[14px] font-semibold text-navy">Attachments <span className="font-normal text-brushed-steel">(RFQ, MTO, datasheets, drawings · PDF/XLSX/DOCX/images · max {MAX_FILE_MB} MB each)</span></span>
-                        <label htmlFor="f-files" className="flex cursor-pointer items-center gap-3 rounded-[4px] border-2 border-dashed border-cloud-steel bg-white/70 px-4 py-5 text-[15px] text-navy transition hover:border-blueprint-cyan focus-within:border-blueprint-cyan">
-                          <Paperclip className="h-5 w-5 text-blueprint-cyan" aria-hidden /> Choose files or drop them here
-                          <input id="f-files" type="file" multiple accept={ACCEPT} onChange={(e) => addFiles(e.target.files)} className="sr-only" />
-                        </label>
-                        {fileErr && <p className="mt-2 text-[14px] text-[#B42318]" role="alert">{fileErr}</p>}
-                        {!!files.length && (
-                          <ul className="mt-3 space-y-1.5">
-                            {files.map((f, i) => (
-                              <li key={i} className="flex items-center justify-between rounded-[3px] bg-white px-3 py-2 text-[14px] text-navy">
-                                <span className="truncate">{f.name} <span className="text-brushed-steel">· {(f.size / 1024 / 1024).toFixed(1)} MB</span></span>
-                                <button type="button" onClick={() => setFiles(files.filter((_, k) => k !== i))} aria-label={`Remove ${f.name}`} className="p-1 text-brushed-steel hover:text-[#B42318]"><X className="h-4 w-4" /></button>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                        {!endpoint && !!files.length && <p className="mt-2 text-[13px] text-brushed-steel">Your enquiry will open in your email app. Please attach these files to that email before sending.</p>}
-                      </div>
-                      <Field id="message" label="Message"><textarea id="f-message" rows={4} value={d.message || ''} onChange={(e) => set('message', e.target.value)} className={inputCls()} /></Field>
-                      <div>
-                        <label className="flex items-start gap-3 text-[15px] text-navy">
-                          <input id="f-consent" type="checkbox" checked={d.consent === 'yes'} onChange={(e) => set('consent', e.target.checked ? 'yes' : '')} {...aria('consent', errors)} className="mt-1 h-5 w-5 accent-flare-orange" />
-                          I agree that JCO Oil and Gas Services Limited may use these details to respond to this enquiry.
-                        </label>
-                        {errors.consent && <p id="e-consent" className="mt-1.5 text-[14px] text-[#B42318]">{errors.consent}</p>}
-                      </div>
-                    </div>
-                  )}
-
-                  {status === 'error' && (
-                    <p role="alert" className="mt-5 flex items-start gap-2 rounded-[3px] bg-[#FEF3F2] px-4 py-3 text-[14.5px] text-[#B42318]"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> We couldn’t send your enquiry. Please try again or email {company.email}.</p>
-                  )}
-
-                  <div className="mt-8 flex items-center justify-between gap-3">
-                    {step > 0 ? <button type="button" onClick={() => setStep(step - 1)} className="btn-ghost-dark"><ArrowLeft className="h-4 w-4" aria-hidden /> Previous</button> : <span />}
-                    {step < STEPS.length - 1 ? (
-                      <button type="button" onClick={() => checkStep(step) && setStep(step + 1)} className="btn-primary">Continue <ArrowRight className="h-4 w-4" aria-hidden /></button>
-                    ) : (
-                      <button type="submit" disabled={status === 'sending'} className="btn-primary disabled:opacity-70">
-                        {status === 'sending' ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Sending…</> : <>Submit Enquiry <ArrowRight className="h-4 w-4" aria-hidden /></>}
-                      </button>
-                    )}
-                  </div>
-                </form>
-              )}
+              <QuoteForm onDone={onClose} />
             </div>
           </div>
         </div>
@@ -219,30 +241,32 @@ export default function Quote({ onClose }: { onClose: () => void }) {
 }
 
 const inputCls = (err?: string) => `w-full rounded-[3px] border bg-white px-3.5 py-3 text-[16px] text-navy placeholder:text-brushed-steel/80 transition focus:border-blueprint-cyan focus:outline-none focus:ring-2 focus:ring-blueprint-cyan/30 ${err ? 'border-[#B42318]' : 'border-cloud-steel'}`;
-const aria = (k: string, e: Record<string, string>) => ({ 'aria-invalid': !!e[k] || undefined, 'aria-describedby': e[k] ? `e-${k}` : undefined });
+const aria = (k: string, e: Record<string, string>, p = '') => ({ 'aria-invalid': !!e[k] || undefined, 'aria-describedby': e[k] ? `${p}e-${k}` : undefined });
 
 function Field({ id, label, req, error, className = '', children }: { id: string; label: string; req?: boolean; error?: string; className?: string; children: ReactNode }) {
+  const p = useContext(Pfx);
   return (
     <div className={className}>
-      <label htmlFor={`f-${id}`} className="mb-1.5 block text-[14px] font-semibold text-navy">{label}{req && <span className="text-flare-orange" aria-hidden> *</span>}{req && <span className="sr-only"> (required)</span>}</label>
+      <label htmlFor={`${p}f-${id}`} className="mb-1.5 block text-[14px] font-semibold text-navy">{label}{req && <span className="text-flare-orange" aria-hidden> *</span>}{req && <span className="sr-only"> (required)</span>}</label>
       {children}
-      {error && <p id={`e-${id}`} className="mt-1.5 text-[14px] text-[#B42318]">{error}</p>}
+      {error && <p id={`${p}e-${id}`} className="mt-1.5 text-[14px] text-[#B42318]">{error}</p>}
     </div>
   );
 }
 
 function Choice({ id, label, options, value, onChange, error }: { id: string; label: string; options: string[]; value: string; onChange: (v: string) => void; error?: string }) {
+  const p = useContext(Pfx);
   return (
-    <fieldset aria-describedby={error ? `e-${id}` : undefined}>
+    <fieldset aria-describedby={error ? `${p}e-${id}` : undefined}>
       <legend className="mb-2 text-[14px] font-semibold text-navy">{label} <span className="text-flare-orange" aria-hidden>*</span></legend>
       <div className="flex flex-wrap gap-2">
         {options.map((o, i) => (
           <label key={o} className={`cursor-pointer rounded-[3px] border px-3.5 py-2.5 text-[14.5px] transition focus-within:ring-2 focus-within:ring-hazard-amber ${value === o ? 'border-navy bg-navy text-white' : 'border-cloud-steel bg-white text-navy hover:border-navy'}`}>
-            <input id={i === 0 ? `f-${id}` : undefined} type="radio" name={id} value={o} checked={value === o} onChange={() => onChange(o)} className="sr-only" />{o}
+            <input id={i === 0 ? `${p}f-${id}` : undefined} type="radio" name={`${p}${id}`} value={o} checked={value === o} onChange={() => onChange(o)} className="sr-only" />{o}
           </label>
         ))}
       </div>
-      {error && <p id={`e-${id}`} className="mt-1.5 text-[14px] text-[#B42318]">{error}</p>}
+      {error && <p id={`${p}e-${id}`} className="mt-1.5 text-[14px] text-[#B42318]">{error}</p>}
     </fieldset>
   );
 }

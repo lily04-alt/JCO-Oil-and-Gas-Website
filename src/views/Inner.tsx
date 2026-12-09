@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Mail, MapPin, Phone, Search, ShieldCheck, FileText, Users, Leaf, HardHat } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, MessageCircle, Phone, Search, ShieldCheck, FileText, Users, Leaf, HardHat } from 'lucide-react';
 import { aboutViews, processSteps } from '../data/about';
 import { marketById, markets } from '../data/markets';
 import { serviceById, services, type ServiceId } from '../data/services';
@@ -285,6 +285,12 @@ export function Contact() {
           {company.phones.map((p) => <p key={p.tel} className="mt-2 text-[17px] text-navy"><a className="underline-offset-2 hover:underline" href={`tel:${p.tel}`}>{p.display}</a></p>)}
         </div>
       </div>
+      <div className="mt-6 flex flex-wrap items-center gap-4">
+        <a href={company.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn border-2 border-flare-orange bg-navy-950 text-white hover:bg-flare-orange">
+          <MessageCircle className="h-5 w-5 text-hazard-amber" aria-hidden /> Chat on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+        <span className="text-caption text-brushed-steel">Opens WhatsApp with a short enquiry message to {company.phones[1].display}.</span>
+      </div>
       <p className="mt-6 text-caption text-brushed-steel">{company.name} · CAC {company.rc} · Incorporated {company.incorporated} · {company.md.title}: {company.md.name}</p>
     </Layer>
   );
@@ -296,7 +302,7 @@ export function Credits() {
   return (
     <Layer label="Image credits" routeKey="credits" crumbs={[{ label: 'Home', href: '#/' }, { label: 'Image credits' }]}>
       <h1 className="font-display text-section font-bold uppercase text-navy">Image credits</h1>
-      <p className="mt-3 max-w-[780px] text-body text-navy/80">All photographs are representative images sourced from Wikimedia Commons and Pexels under the licences shown. They are not JCO assets, client facilities, or JCO employees or representatives. Images may be cropped, colour-graded or have unrelated logos obscured.</p>
+      <p className="mt-3 max-w-[780px] text-body text-navy/80">All photographs are representative images sourced from Wikimedia Commons, Pexels and Unsplash under the licences shown. They are not JCO assets, client facilities, or JCO employees or representatives. Images may be cropped, colour-graded or have unrelated logos obscured.</p>
       <ul className="mt-8 divide-y divide-cloud-steel overflow-hidden rounded-[4px] border border-cloud-steel bg-white">
         {rows.map(([path, c]) => (
           <li key={path} className="grid gap-1 px-5 py-3 text-[14px] md:grid-cols-[260px_1fr_160px] md:gap-4">

@@ -5,6 +5,7 @@ const PANELS = [
   { id: 'panel-1', label: 'Intro & Services' },
   { id: 'panel-2', label: 'About' },
   { id: 'panel-3', label: 'Markets' },
+  { id: 'panel-4', label: 'Request a Quote' },
 ];
 
 /** 01 / 02 / 03 indicator on the right edge (a position marker, not a navigation menu). */

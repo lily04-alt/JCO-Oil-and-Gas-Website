@@ -1,5 +1,5 @@
-// Guarantees exactly ONE "Request a Quote" control on the site (brief §4B).
-// Counts interactive elements labelled "Request a Quote" and links to #/quote across src/.
+// Guarantees ONE "Request a Quote" button (the header) and ONE link to #/quote, plus (Change 6)
+// exactly one inline enquiry form on the homepage and the floating WhatsApp button on every page.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -24,4 +24,9 @@ if (ctas !== 1 || quoteLinks !== 1) {
   console.error(`✖ check-quote: expected exactly 1 "Request a Quote" control and 1 link to #/quote, found ${ctas} label(s) and ${quoteLinks} link(s):\n  ${where.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`✔ check-quote: exactly one Request a Quote control (${where[0]})`);
+const home = fs.readFileSync(path.join(root, 'views/Home.tsx'), 'utf8');
+const app = fs.readFileSync(path.join(root, 'App.tsx'), 'utf8');
+const forms = (home.match(/<QuoteForm\b/g) || []).length;
+if (forms !== 1) { console.error(`✖ check-quote: expected 1 inline <QuoteForm> on the homepage, found ${forms}`); process.exit(1); }
+if (!/<WhatsAppFloat\s*\/>/.test(app)) { console.error('✖ check-quote: floating WhatsApp button is not rendered in App.tsx'); process.exit(1); }
+console.log(`✔ check-quote: one Request a Quote button (${where[0]}), one homepage enquiry form, WhatsApp button on every page`);

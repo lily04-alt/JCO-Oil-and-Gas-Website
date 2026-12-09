@@ -100,3 +100,7 @@
 .pillar-bob { animation: pillar-bob 2.6s ease-in-out infinite; }
 .pillar-spin { animation: pillar-spin 9s linear infinite; }
 .pillar-nod { animation: pillar-nod 3.2s ease-in-out infinite; transform-origin: 50% 80%; }
+
+/* Change 6: floating WhatsApp button, gentle orange pulse ring (slow under reduced motion via .ambient) */
+@keyframes wa-pulse { 0% { box-shadow: 0 0 0 0 rgba(248,104,8,.55); } 70% { box-shadow: 0 0 0 14px rgba(248,104,8,0); } 100% { box-shadow: 0 0 0 0 rgba(248,104,8,0); } }
+.wa-float__pulse { animation: wa-pulse 2.8s ease-out infinite; }

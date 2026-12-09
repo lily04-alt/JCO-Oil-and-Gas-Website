@@ -4,6 +4,7 @@ import Header from './components/Header';
 import Stage from './components/stage/Stage';
 import ProgressRail from './components/ProgressRail';
 import ConceptRibbon from './components/ConceptRibbon';
+import WhatsAppFloat from './components/WhatsAppFloat';
 import Home from './views/Home';
 const Menu = lazy(() => import('./components/Menu'));
 const ServicesPanel = lazy(() => import('./views/Services').then((m) => ({ default: m.ServicesPanel })));
@@ -81,6 +82,7 @@ export default function App() {
       </AnimatePresence>
       <AnimatePresence>{menu && <Menu key="menu" onClose={closeMenu} />}</AnimatePresence>
       </Suspense>
+      <WhatsAppFloat />
       <ConceptRibbon />
     </>
   );

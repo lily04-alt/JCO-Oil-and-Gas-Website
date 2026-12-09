@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, ArrowRight, Layers } from 'lucide-react';
+import { ArrowDown, ArrowRight, Layers, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { company } from '../data/company';
 import { aboutTiles, aboutViews } from '../data/about';
 import { markets } from '../data/markets';
@@ -9,6 +9,7 @@ import { Img } from '../components/Img';
 import { useReducedMotion } from '../lib/hooks';
 
 gsap.registerPlugin(ScrollTrigger);
+const QuoteForm = lazy(() => import('./Quote').then((m) => ({ default: m.QuoteForm })));
 
 const HEADLINE = 'Connecting Industrial Requirements with Equipment, Technical Supplies and Project Support.';
 
@@ -147,6 +148,34 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* PANEL 4 · Request a Quote (closing enquiry section) + footer */}
+      <section id="panel-4" aria-labelledby="enquiry-title" className="relative flex min-h-[100svh] snap-start flex-col justify-center pb-10 pt-24 sm:pt-28">
+        <div className="container-x grid items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+          <div data-reveal>
+            <p className="eyebrow mb-4 text-hazard-amber">04 · Request a Quote</p>
+            <h2 id="enquiry-title" className="font-display text-section font-bold uppercase text-white [text-shadow:0_2px_24px_rgba(0,21,65,.5)]">Tell us what you need</h2>
+            <p className="mt-3 font-display text-[22px] font-semibold italic text-hazard-amber [text-shadow:0_1px_12px_rgba(0,21,65,.6)]">{company.promise}</p>
+            <p className="mt-4 max-w-[520px] text-body text-white/90 [text-shadow:0_1px_12px_rgba(0,21,65,.6)]">Send your RFQ, part numbers or a short description. Enquiries go to the JCO sales team, who reply by email.</p>
+            <dl className="glass-dark mt-7 grid gap-4 rounded-[4px] p-5 text-[15px] text-white/85 sm:p-6">
+              <div className="flex gap-3"><MapPin className="mt-0.5 h-5 w-5 shrink-0 text-hazard-amber" aria-hidden /><div><dt className="sr-only">Head office</dt><dd>{company.addressOneLine}</dd></div></div>
+              <div className="flex gap-3"><Mail className="mt-0.5 h-5 w-5 shrink-0 text-hazard-amber" aria-hidden /><div><dt className="sr-only">Email</dt>
+                <dd><a className="hover:text-hazard-amber" href={`mailto:${company.email}`}>{company.email}</a></dd>
+                <dd><a className="hover:text-hazard-amber" href={`mailto:${company.salesEmail}`}>{company.salesEmail}</a> <span className="text-white/55">(sales)</span></dd></div></div>
+              <div className="flex gap-3"><Phone className="mt-0.5 h-5 w-5 shrink-0 text-hazard-amber" aria-hidden /><div><dt className="sr-only">Phone</dt>
+                <dd className="flex flex-wrap gap-x-4">{company.phones.map((p) => <a key={p.tel} className="hover:text-hazard-amber" href={`tel:${p.tel}`}>{p.display}</a>)}</dd></div></div>
+            </dl>
+            <a href={company.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn mt-6 border-2 border-flare-orange bg-navy-950 text-white hover:bg-flare-orange">
+              <MessageCircle className="h-5 w-5 text-hazard-amber" aria-hidden /> Chat on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+          <div data-reveal className="rounded-[4px] border border-white/40 bg-white/95 p-5 shadow-panel backdrop-blur sm:p-8">
+            <Suspense fallback={<p className="py-16 text-center text-caption text-brushed-steel">Loading the enquiry form…</p>}>
+              <QuoteForm prefix="h-" />
+            </Suspense>
+          </div>
         </div>
         <footer className="container-x mt-14">
           <div className="glass-dark flex flex-col gap-5 rounded-[4px] px-5 py-5 text-white/80 sm:flex-row sm:items-center sm:justify-between sm:px-7">
