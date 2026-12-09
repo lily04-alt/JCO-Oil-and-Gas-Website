@@ -9,12 +9,23 @@ export const company = {
   rc: 'RC 1572769',
   incorporated: '28 March 2019',
   incorporatedYear: 2019,
-  address: ['5 Olatunji Street, off Ilaje', 'Bariga, Lagos, Nigeria'],
-  addressOneLine: '5 Olatunji Street, off Ilaje, Bariga, Lagos, Nigeria',
-  email: 'jcooilandgasservicesltd@gmail.com',
-  phone: TO_CONFIRM,
-  whatsapp: TO_CONFIRM,
-  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Olatunji+Street+Ilaje+Bariga+Lagos',
+  // Official details (company letterhead + client brief)
+  address: ['51 Lekki Gardens Phase 2', 'Lekki, Lagos, Nigeria'],
+  addressOneLine: '51 Lekki Gardens Phase 2, Lekki, Lagos, Nigeria',
+  headOfficeShort: 'Lekki, Lagos',
+  email: 'info@jcoltd.com', // primary, general enquiries
+  salesEmail: 'sales.jcoservicesltd@gmail.com', // sales and quotes
+  phones: [
+    { display: '0906 504 6599', tel: '+2349065046599' },
+    { display: '0813 079 1418', tel: '+2348130791418' },
+  ],
+  phone: '0906 504 6599 · 0813 079 1418',
+  whatsapp: '2348130791418',
+  whatsappUrl: 'https://wa.me/2348130791418?text=' + encodeURIComponent('Hello JCO Oil and Gas Services, I would like to make an enquiry.'),
+  md: { name: 'Francisca Ahalikechi Onyinyechi', title: 'MD/CEO' },
+  promise: '…Reliable Services, Greater Value.',
+  pillars: ['Procurement', 'Engineering', 'Construction'],
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=51+Lekki+Gardens+Phase+2+Lekki+Lagos',
   companyProfilePdf: null as string | null, // [TO CONFIRM] — no file supplied yet
   socials: [] as { label: string; href: string }[], // [TO CONFIRM]
   positioning:

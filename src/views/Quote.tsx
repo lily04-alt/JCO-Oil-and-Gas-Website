@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, Paperclip, AlertTriangle, X, MapPin, Mail } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, Paperclip, AlertTriangle, X, MapPin, Mail, Phone } from 'lucide-react';
 import { markets } from '../data/markets';
 import { company } from '../data/company';
 import { useFocusTrap } from '../lib/hooks';
@@ -78,7 +78,7 @@ export default function Quote({ onClose }: { onClose: () => void }) {
     e.preventDefault();
     if (!checkStep(step)) return;
     if (!endpoint) {
-      const href = `mailto:${company.email}?subject=${encodeURIComponent(`RFQ: ${d.enquiryType} · ${d.company}`)}&body=${encodeURIComponent(summary())}`;
+      const href = `mailto:${company.salesEmail}?subject=${encodeURIComponent(`RFQ: ${d.enquiryType} · ${d.company}`)}&body=${encodeURIComponent(summary())}`;
       window.location.href = href;
       setStatus('mailto');
       return;
@@ -109,7 +109,8 @@ export default function Quote({ onClose }: { onClose: () => void }) {
               <p className="mt-4 text-body text-navy/80">Send your RFQ, MTO, datasheet or a short description. We review every enquiry against your specification and respond with a clear quotation or next steps.</p>
               <ul className="mt-6 space-y-2 text-[15px] text-navy/80">
                 <li className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-flare-orange" aria-hidden />{company.addressOneLine}</li>
-                <li className="flex gap-2"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-flare-orange" aria-hidden /><a className="underline-offset-2 hover:underline" href={`mailto:${company.email}`}>{company.email}</a></li>
+                <li className="flex gap-2"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-flare-orange" aria-hidden /><span className="flex flex-col"><a className="underline-offset-2 hover:underline" href={`mailto:${company.salesEmail}`}>{company.salesEmail} (sales &amp; quotes)</a><a className="underline-offset-2 hover:underline" href={`mailto:${company.email}`}>{company.email}</a></span></li>
+                <li className="flex gap-2"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-flare-orange" aria-hidden /><span>{company.phones.map((p, i) => <span key={p.tel}>{i > 0 && ' · '}<a className="underline-offset-2 hover:underline" href={`tel:${p.tel}`}>{p.display}</a></span>)}</span></li>
               </ul>
             </div>
 

@@ -64,7 +64,7 @@ export default function Home() {
             {[
               ['Registered', company.rc],
               ['Incorporated', '2019'],
-              ['Head office', 'Bariga, Lagos'],
+              ['Head office', company.headOfficeShort],
               ['Service divisions', '06'],
             ].map(([k, v]) => (
               <div key={k} className="bg-navy-950/40 px-4 py-3.5">
@@ -91,7 +91,7 @@ export default function Home() {
                 A Nigerian industrial services, procurement, equipment supply and general contracting company. We help industrial businesses source essential materials, maintain operational assets and coordinate specialised project requirements.
               </p>
               <ul className="mt-6 flex flex-wrap gap-2">
-                {[company.rc, 'Inc. 28 March 2019', 'Bariga, Lagos · Nigeria'].map((t) => (
+                {[company.rc, 'Inc. 28 March 2019', `${company.headOfficeShort} · Nigeria`].map((t) => (
                   <li key={t} className="tag border-white/25 text-white/85">{t}</li>
                 ))}
               </ul>
@@ -152,10 +152,13 @@ export default function Home() {
           <div className="glass-dark flex flex-col gap-5 rounded-[4px] px-5 py-5 text-white/80 sm:flex-row sm:items-center sm:justify-between sm:px-7">
             <div>
               <p className="font-display text-[20px] font-bold uppercase text-white">{company.name}</p>
+              <p className="mt-0.5 font-display text-[17px] font-semibold italic text-hazard-amber">{company.promise}</p>
               <p className="mt-1 text-caption">{company.rc} · {company.addressOneLine}</p>
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-caption">
               <a className="hover:text-hazard-amber" href={`mailto:${company.email}`}>{company.email}</a>
+              <a className="hover:text-hazard-amber" href={`mailto:${company.salesEmail}`}>{company.salesEmail}</a>
+              {company.phones.map((p) => <a key={p.tel} className="hover:text-hazard-amber" href={`tel:${p.tel}`}>{p.display}</a>)}
               <a className="hover:text-hazard-amber" href="#/contact">Contact</a>
               <a className="hover:text-hazard-amber" href="#/credits">Image credits</a>
               <span className="text-white/50">© {new Date().getFullYear()}</span>

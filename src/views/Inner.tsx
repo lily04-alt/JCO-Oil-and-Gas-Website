@@ -60,8 +60,9 @@ function WhoWeAre() {
             ['Company type', company.type],
             ['Registration', `CAC ${company.rc}`],
             ['Incorporated', company.incorporated],
-            ['Registered address', company.addressOneLine],
-            ['Email', company.email],
+            ['Head office', company.addressOneLine],
+            [company.md.title, company.md.name],
+            ['Email', `${company.email} · ${company.salesEmail} (sales)`],
             ['Phone / WhatsApp', company.phone],
           ].map(([k, val]) => (
             <div key={k} className="border-b border-white/10 px-5 py-3.5 last:border-0">
@@ -274,16 +275,17 @@ export function Contact() {
           <MapPin className="h-7 w-7 text-flare-orange" aria-hidden /><p className="eyebrow mt-4 text-steel-blue">Office</p>
           <p className="mt-2 text-[17px] text-navy">{company.address[0]}<br />{company.address[1]}</p><p className="btn-link mt-3">Open map ↗</p>
         </a>
-        <a href={`mailto:${company.email}`} className="rounded-[4px] border border-cloud-steel bg-white p-6 transition hover:border-flare-orange">
+        <div className="rounded-[4px] border border-cloud-steel bg-white p-6 transition hover:border-flare-orange">
           <Mail className="h-7 w-7 text-flare-orange" aria-hidden /><p className="eyebrow mt-4 text-steel-blue">Email</p>
-          <p className="mt-2 break-all text-[17px] text-navy">{company.email}</p>
-        </a>
-        <div className="rounded-[4px] border border-cloud-steel bg-white p-6">
+          <p className="mt-2 break-all text-[17px] text-navy"><a className="underline-offset-2 hover:underline" href={`mailto:${company.email}`}>{company.email}</a></p>
+          <p className="mt-1 break-all text-[15px] text-navy/80"><a className="underline-offset-2 hover:underline" href={`mailto:${company.salesEmail}`}>{company.salesEmail}</a> <span className="text-brushed-steel">(sales &amp; quotes)</span></p>
+        </div>
+        <div className="rounded-[4px] border border-cloud-steel bg-white p-6 transition hover:border-flare-orange">
           <Phone className="h-7 w-7 text-flare-orange" aria-hidden /><p className="eyebrow mt-4 text-steel-blue">Phone / WhatsApp</p>
-          <p className="mt-2 text-[17px] text-brushed-steel">{company.phone}</p>
+          {company.phones.map((p) => <p key={p.tel} className="mt-2 text-[17px] text-navy"><a className="underline-offset-2 hover:underline" href={`tel:${p.tel}`}>{p.display}</a></p>)}
         </div>
       </div>
-      <p className="mt-6 text-caption text-brushed-steel">{company.name} · CAC {company.rc} · Incorporated {company.incorporated}</p>
+      <p className="mt-6 text-caption text-brushed-steel">{company.name} · CAC {company.rc} · Incorporated {company.incorporated} · {company.md.title}: {company.md.name}</p>
     </Layer>
   );
 }

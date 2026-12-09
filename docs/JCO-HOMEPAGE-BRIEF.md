@@ -24,8 +24,8 @@ You are a senior creative director, UI/UX designer, motion designer and full-sta
 ## 1. COMPANY FACTS (source of truth — never invent beyond this)
 
 - **Name:** JCO Oil and Gas Services Limited. Private company limited by shares, **RC 1572769**, incorporated **28 March 2019**.
-- **Address:** 5 Olatunji Street, off Ilaje, Bariga, Lagos, Nigeria
-- **Email:** jcooilandgasservicesltd@gmail.com · **Phone/WhatsApp:** `[TO CONFIRM]`
+- **Address:** 51 Lekki Gardens Phase 2, Lekki, Lagos, Nigeria *(updated in the brand integration; supersedes the original directory address)*
+- **Email:** info@jcoltd.com (primary) · sales.jcoservicesltd@gmail.com (sales) · **Phone/WhatsApp:** 0906 504 6599 · 0813 079 1418 *(updated in the brand integration)*
 - **Positioning:** a Nigerian industrial services, procurement, equipment supply and general contracting company. It supports industrial and energy-sector operations through equipment procurement, technical supplies, maintenance support, fabrication, inspection and general contracting. It helps industrial businesses source essential materials, maintain operational assets and coordinate specialised project requirements.
 - **Track record:** use only the mandates in the existing `/data/mandates.ts`. Do not add clients, projects, certifications, offices, locations, statistics or capabilities that are not in the data. Where information is missing, use neutral wording or a visible `[TO CONFIRM]` marker.
 - Stock or generated images are **illustrative**. Never caption them as JCO-owned assets or as a named client's facility. Use "Representative image" where needed.

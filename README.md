@@ -31,7 +31,7 @@ npm run shots      # Playwright screenshots at 375 / 768 / 1440 / 1920 (dev serv
 
 Copy `.env.example` to `.env`:
 
-- `VITE_FORM_ENDPOINT`: a Formspree (or similar) endpoint. **If empty, the form falls back to a pre-filled `mailto:`** to jcooilandgasservicesltd@gmail.com (attachments must then be added in the email client).
+- `VITE_FORM_ENDPOINT`: a Formspree (or similar) endpoint. **If empty, the form falls back to a pre-filled `mailto:`** to sales.jcoservicesltd@gmail.com (attachments must then be added in the email client).
 - `PEXELS_API_KEY`: optional. `node scripts/fetch-pexels.mjs` downloads people-photo candidates for review.
 
 ## Images

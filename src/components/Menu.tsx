@@ -53,8 +53,8 @@ export default function Menu({ onClose }: { onClose: () => void }) {
             <p className="eyebrow mb-4 text-hazard-amber">Contact</p>
             <ul className="space-y-4 text-[15.5px]">
               <li className="flex gap-3"><MapPin className="h-5 w-5 shrink-0 text-hazard-amber" aria-hidden /><a href={company.mapUrl} target="_blank" rel="noreferrer" className="hover:text-white">{company.addressOneLine} ↗</a></li>
-              <li className="flex gap-3"><Mail className="h-5 w-5 shrink-0 text-hazard-amber" aria-hidden /><a href={`mailto:${company.email}`} className="break-all hover:text-white">{company.email}</a></li>
-              <li className="flex gap-3"><Phone className="h-5 w-5 shrink-0 text-hazard-amber" aria-hidden /><span className="text-white/55">{company.phone}</span></li>
+              <li className="flex gap-3"><Mail className="h-5 w-5 shrink-0 text-hazard-amber" aria-hidden /><span className="flex flex-col"><a href={`mailto:${company.email}`} className="break-all hover:text-white">{company.email}</a><a href={`mailto:${company.salesEmail}`} className="break-all hover:text-white">{company.salesEmail} <span className="text-white/55">(sales)</span></a></span></li>
+              <li className="flex gap-3"><Phone className="h-5 w-5 shrink-0 text-hazard-amber" aria-hidden /><span className="flex flex-col">{company.phones.map((p) => <a key={p.tel} href={`tel:${p.tel}`} className="hover:text-white">{p.display}</a>)}</span></li>
             </ul>
             <div className="mt-6 border-t border-white/10 pt-6">
               {company.companyProfilePdf ? (
