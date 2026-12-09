@@ -98,14 +98,14 @@ export default function Stage({ paused }: { paused: boolean }) {
                 fetchPriority={i === 0 ? 'high' : 'low'}
                 loading={i === 0 ? 'eager' : 'lazy'}
                 decoding="async"
-                className={`h-full w-full object-cover ${reduced ? '' : 'kenburns'}`}
+                className="kenburns ambient h-full w-full object-cover"
                 style={{ objectPosition: s.position || 'center', animationDelay: `${-i * 9}s` }}
               />
             )}
           </div>
         ))}
         {/* daylight grade: lift + cool haze for the bright-noon mood */}
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(214,226,238,.18)_0%,rgba(238,242,245,0)_40%,rgba(8, 24, 72,.12)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(214,226,238,.18)_0%,rgba(238,242,245,0)_40%,rgba(8,24,72,.12)_100%)]" />
       </div>
 
       {atmo && !reduced && (
@@ -129,7 +129,7 @@ export default function Stage({ paused }: { paused: boolean }) {
         {FLOW_PATHS.map((d, i) => (
           <g key={i}>
             <path d={d} fill="none" stroke="url(#pipeFade)" strokeWidth="1" />
-            <path d={d} fill="none" stroke={i % 2 ? '#F8A808' : '#F86808'} strokeWidth="2.2" strokeLinecap="round" className="flow" style={{ ['--t' as string]: `${7 + i * 1.7}s`, ['--d' as string]: `${-i * 2.3}s`, filter: 'drop-shadow(0 0 4px rgba(248, 168, 8,.8))' }} />
+            <path d={d} fill="none" stroke={i % 2 ? '#F8A808' : '#F86808'} strokeWidth="2.2" strokeLinecap="round" className="flow" style={{ ['--t' as string]: `${7 + i * 1.7}s`, ['--d' as string]: `${-i * 2.3}s`, filter: 'drop-shadow(0 0 4px rgba(248,168,8,.8))' }} />
           </g>
         ))}
       </svg>
@@ -170,7 +170,7 @@ export default function Stage({ paused }: { paused: boolean }) {
       </div>
 
       {/* readability scrims behind text zones */}
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5, 20, 63,.78)_0%,rgba(8, 24, 72,.55)_34%,rgba(8, 24, 72,.12)_62%,rgba(8, 24, 72,0)_80%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,20,63,.78)_0%,rgba(8,24,72,.55)_34%,rgba(8,24,72,.12)_62%,rgba(8,24,72,0)_80%)]" />
       <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-navy-950/60 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-navy-950/55 to-transparent" />
     </div>

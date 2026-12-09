@@ -4,6 +4,7 @@ import { ArrowUpRight, Download, Mail, MapPin, Phone } from 'lucide-react';
 import { company, features, TO_CONFIRM } from '../data/company';
 import { equipmentCategories } from '../data/equipment';
 import { useFocusTrap } from '../lib/hooks';
+import AmbientField from './stage/AmbientField';
 import { Gear } from './Layer';
 
 /** Hamburger menu: genuine other destinations only (never the three homepage panels). */
@@ -22,7 +23,8 @@ export default function Menu({ onClose }: { onClose: () => void }) {
       initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}>
       <div className="absolute inset-0 bg-navy-950" />
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0" style={{ backgroundImage: 'linear-gradient(rgba(59, 111, 208,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(59, 111, 208,.12) 1px,transparent 1px)', backgroundSize: '40px 40px' }} />
+        <div className="grid-drift ambient absolute -inset-[160px]" style={{ backgroundImage: 'linear-gradient(rgba(59,111,208,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(59,111,208,.12) 1px,transparent 1px)', backgroundSize: '40px 40px' }} />
+        <AmbientField tone="dark" />
         <svg className="absolute -right-32 -top-20 h-[620px] w-[620px]" viewBox="0 0 200 200"><g className="spin-slow" fill="none" stroke="#3B6FD0" strokeOpacity=".35" strokeWidth=".5"><Gear r={72} teeth={22} /></g></svg>
         <svg className="absolute bottom-[-60px] right-[28%] h-[300px] w-[300px]" viewBox="0 0 200 200"><g className="spin-rev" fill="none" stroke="#F8A808" strokeOpacity=".3" strokeWidth=".7"><Gear r={60} teeth={14} /></g></svg>
         <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none">

@@ -80,3 +80,15 @@
 .logo-intro__glow { position: absolute; left: 76%; top: 6%; width: 18%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, rgba(248, 168, 8, .85) 0%, rgba(248, 104, 8, .35) 45%, rgba(248, 104, 8, 0) 72%);
   mix-blend-mode: screen; opacity: 0; animation: logo-drop 1.4s ease-out 1.05s 1 both; }
+
+/* Living blueprint grid on every overlay page (slow diagonal drift) */
+@keyframes grid-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(32px, 32px, 0); } }
+@keyframes grid-drift-slow { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-160px, 160px, 0); } }
+.grid-drift { animation: grid-drift 14s linear infinite; will-change: transform; }
+.grid-drift-slow { animation: grid-drift-slow 90s linear infinite; will-change: transform; }
+
+/* prefers-reduced-motion: keep gentle ambient motion (client brief: never fully static) */
+@media (prefers-reduced-motion: reduce) {
+  .ambient { animation-duration: 120s !important; animation-iteration-count: infinite !important; }
+  .grid-drift.ambient { animation-duration: 60s !important; }
+}

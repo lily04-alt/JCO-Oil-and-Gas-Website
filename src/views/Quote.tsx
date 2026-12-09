@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, Paperclip, AlertTriangle, X, MapPin, Mail, Phone } from 'lucide-react';
 import { markets } from '../data/markets';
 import { company } from '../data/company';
+import AmbientField from '../components/stage/AmbientField';
 import { useFocusTrap } from '../lib/hooks';
 
 const ENQUIRY_TYPES = ['Procurement', 'Equipment Supply', 'Technical Supplies', 'Maintenance Support', 'Fabrication', 'Inspection & Testing', 'General Contracting', 'Other'];
@@ -251,7 +252,8 @@ function QuoteBackdrop() {
   const s = '#3B6FD0';
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden bg-[linear-gradient(160deg,#EEF2F5,#D6DEE6)]">
-      <div className="absolute inset-0" style={{ backgroundImage: 'linear-gradient(rgba(59, 111, 208,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(59, 111, 208,.10) 1px,transparent 1px)', backgroundSize: '28px 28px' }} />
+      <div className="grid-drift ambient absolute -inset-[160px]" style={{ backgroundImage: 'linear-gradient(rgba(59,111,208,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(59,111,208,.10) 1px,transparent 1px)', backgroundSize: '28px 28px' }} />
+      <AmbientField tone="light" />
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke={s} strokeWidth="1.4">
         {/* gate valve */}
         <g transform="translate(150 560)" opacity=".7">

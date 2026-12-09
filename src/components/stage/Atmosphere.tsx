@@ -54,7 +54,7 @@ export default function Atmosphere({ lite }: { lite: boolean }) {
         c.x += c.v * dt; if (c.x - c.r > 1.2) c.x = -c.r - 0.2;
         const cx = c.x * w + px * 6, cy = c.y * h + py * 6, rr = c.r * Math.max(w, h);
         const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rr);
-        g.addColorStop(0, 'rgba(5, 20, 63,0.16)'); g.addColorStop(1, 'rgba(5, 20, 63,0)');
+        g.addColorStop(0, 'rgba(5,20,63,0.16)'); g.addColorStop(1, 'rgba(5,20,63,0)');
         ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy, rr, rr * 0.45, 0, 0, Math.PI * 2); ctx.fill();
       }
 
@@ -86,7 +86,7 @@ export default function Atmosphere({ lite }: { lite: boolean }) {
         const fx = s.flare.x * w + px * 10, fy = s.flare.y * h + py * 10;
         const flick = 0.75 + Math.sin(now / 90) * 0.08 + Math.sin(now / 37) * 0.06 + Math.random() * 0.06;
         const g = ctx.createRadialGradient(fx, fy, 0, fx, fy, 26 * flick);
-        g.addColorStop(0, `rgba(248, 168, 8,${0.85 * wt})`); g.addColorStop(0.35, `rgba(248, 104, 8,${0.45 * wt})`); g.addColorStop(1, 'rgba(248, 104, 8,0)');
+        g.addColorStop(0, `rgba(248,168,8,${0.85 * wt})`); g.addColorStop(0.35, `rgba(248,104,8,${0.45 * wt})`); g.addColorStop(1, 'rgba(248,104,8,0)');
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(fx, fy, 26 * flick, 0, Math.PI * 2); ctx.fill();
         // shimmer: faint wavering vertical strands rising above the flare
         ctx.strokeStyle = `rgba(255,255,255,${0.07 * wt})`; ctx.lineWidth = 1.2;

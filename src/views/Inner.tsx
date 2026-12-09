@@ -186,7 +186,7 @@ export function MarketDetail({ id }: { id: string }) {
   return (
     <Layer label={m.title} routeKey={id} crumbs={[{ label: 'Home', href: '#/' }, { label: 'Target markets', href: '#/' }, { label: m.title }]}>
       <header className="relative overflow-hidden rounded-[4px] bg-navy-950 shadow-panel">
-        <Img src={m.image} alt={m.imageAlt} eager className="absolute inset-0" sizes="100vw" />
+        <Img src={m.image} alt={m.imageAlt} eager className="absolute inset-0" sizes="100vw" imgClassName="kenburns ambient" />
         <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/80 to-navy-950/10" />
         <div className="relative max-w-[780px] p-6 sm:p-12 lg:py-16">
           <p className="eyebrow text-hazard-amber">Market {m.no} / 05</p>

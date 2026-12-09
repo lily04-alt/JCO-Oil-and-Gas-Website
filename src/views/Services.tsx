@@ -34,7 +34,7 @@ export function ServicesPanel({ onClose }: { onClose: () => void }) {
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {services.map((s, i) => (
               <motion.li key={s.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.06, duration: 0.5 }}
-                className="group flex flex-col overflow-hidden rounded-[4px] border border-cloud-steel bg-white shadow-[0_1px_0_rgba(8, 24, 72,.05)] transition-shadow hover:shadow-panel">
+                className="group flex flex-col overflow-hidden rounded-[4px] border border-cloud-steel bg-white shadow-[0_1px_0_rgba(8,24,72,.05)] transition-shadow hover:shadow-panel">
                 <div className="relative">
                   <Img src={s.image} alt={s.imageAlt} className="aspect-[16/10]" sizes="(min-width:1280px) 360px, (min-width:640px) 50vw, 100vw" imgClassName="transition-transform duration-700 group-hover:scale-105" />
                   <span className="absolute left-3 top-3 font-display text-[44px] font-bold leading-none text-white [text-shadow:0_2px_16px_rgba(0,0,0,.5)]">{s.no}</span>
@@ -66,7 +66,7 @@ export function ServiceDetail({ id }: { id: string }) {
   return (
     <Layer label={s.title} routeKey={id} backLabel="Back to Services" backHref="#/services" crumbs={[{ label: 'Home', href: '#/' }, { label: 'Services', href: '#/services' }, { label: s.title }]}>
       <header className="relative overflow-hidden rounded-[4px] bg-navy-950 shadow-panel">
-        <Img src={s.image} alt={s.imageAlt} eager className="absolute inset-0" sizes="100vw" />
+        <Img src={s.image} alt={s.imageAlt} eager className="absolute inset-0" sizes="100vw" imgClassName="kenburns ambient" />
         <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/80 to-navy-950/10" />
         <div className="relative max-w-[760px] p-6 sm:p-12 lg:py-16">
           <p className="eyebrow text-hazard-amber">Service {s.no} / 06 · {s.cue}</p>

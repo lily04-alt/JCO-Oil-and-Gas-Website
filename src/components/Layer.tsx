@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { useFocusTrap } from '../lib/hooks';
+import AmbientField from './stage/AmbientField';
 
 export interface Crumb { label: string; href?: string }
 
@@ -51,11 +52,12 @@ export default function Layer({ children, crumbs, backLabel = 'Back to Home', ba
 }
 
 export function BlueprintBackdrop({ dark = false }: { dark?: boolean }) {
-  const line = dark ? 'rgba(59, 111, 208,.10)' : 'rgba(29, 60, 138,.07)';
+  const line = dark ? 'rgba(59,111,208,.10)' : 'rgba(29,60,138,.07)';
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute inset-0" style={{ backgroundImage: `linear-gradient(${line} 1px, transparent 1px), linear-gradient(90deg, ${line} 1px, transparent 1px)`, backgroundSize: '32px 32px' }} />
-      <div className="absolute inset-0" style={{ backgroundImage: `linear-gradient(${line} 1px, transparent 1px), linear-gradient(90deg, ${line} 1px, transparent 1px)`, backgroundSize: '160px 160px' }} />
+      <div className="grid-drift ambient absolute -inset-[160px]" style={{ backgroundImage: `linear-gradient(${line} 1px, transparent 1px), linear-gradient(90deg, ${line} 1px, transparent 1px)`, backgroundSize: '32px 32px' }} />
+      <div className="grid-drift-slow ambient absolute -inset-[160px]" style={{ backgroundImage: `linear-gradient(${line} 1px, transparent 1px), linear-gradient(90deg, ${line} 1px, transparent 1px)`, backgroundSize: '160px 160px' }} />
+      <AmbientField tone={dark ? 'dark' : 'light'} />
       <svg className="absolute -right-24 top-24 h-[420px] w-[420px] opacity-60" viewBox="0 0 200 200">
         <g className="spin-slow" fill="none" stroke={dark ? '#3B6FD0' : '#1D3C8A'} strokeOpacity=".22" strokeWidth=".6"><Gear r={70} teeth={18} /></g>
       </svg>
@@ -65,6 +67,13 @@ export function BlueprintBackdrop({ dark = false }: { dark?: boolean }) {
       <svg className="absolute inset-x-0 bottom-0 h-40 w-full" viewBox="0 0 1600 160" preserveAspectRatio="none">
         <path d="M0 120 H520 Q540 120 540 100 V70 Q540 50 560 50 H1600" fill="none" stroke={dark ? '#3B6FD0' : '#1D3C8A'} strokeOpacity=".18" />
         <path d="M0 120 H520 Q540 120 540 100 V70 Q540 50 560 50 H1600" fill="none" stroke="#F86808" strokeWidth="2" className="flow" style={{ ['--t' as string]: '9s' }} />
+        <path d="M0 120 H520 Q540 120 540 100 V70 Q540 50 560 50 H1600" fill="none" stroke="#F8A808" strokeWidth="1.6" className="flow" style={{ ['--t' as string]: '9s', ['--d' as string]: '-4.5s' }} />
+      </svg>
+      {/* additional pipe runs with travelling orange/amber pulses (same .flow language as the homepage stage) */}
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        {['M1600 210 H1260 Q1240 210 1240 230 V330 Q1240 350 1220 350 H980', 'M0 520 H180 Q200 520 200 500 V420 Q200 400 220 400 H420', 'M760 0 V90 Q760 110 780 110 H1040'].map((d, i) => (
+          <g key={i}><path d={d} stroke={dark ? '#3B6FD0' : '#1D3C8A'} strokeOpacity=".14" /><path d={d} stroke={i === 1 ? '#F8A808' : '#F86808'} strokeWidth="1.8" className="flow" style={{ ['--t' as string]: `${10 + i * 2}s`, ['--d' as string]: `${-i * 3}s` }} /></g>
+        ))}
       </svg>
     </div>
   );
