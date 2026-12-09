@@ -11,7 +11,8 @@
     "typecheck": "tsc -b",
     "check:assets": "tsx scripts/check-assets.ts",
     "check:quote": "tsx scripts/check-quote.ts",
-    "check": "npm run check:assets && npm run check:quote",
+    "check:images": "tsx scripts/check-images.ts",
+    "check": "npm run check:assets && npm run check:quote && npm run check:images",
     "images": "node scripts/build-images.mjs && node scripts/build-manifest.mjs",
     "shots": "node scripts/screenshots.mjs"
   },

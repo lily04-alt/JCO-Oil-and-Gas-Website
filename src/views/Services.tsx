@@ -1,4 +1,4 @@
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight, Cog, HardHat, Package, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useRef } from 'react';
 import { services, serviceById, type ServiceId } from '../data/services';
@@ -8,6 +8,7 @@ import { Img } from '../components/Img';
 import Layer, { BlueprintBackdrop, ChevronList, SectionTitle } from '../components/Layer';
 import EquipmentCard from '../components/EquipmentCard';
 import { useFocusTrap } from '../lib/hooks';
+import { pillars, sourcing } from '../data/sourcing';
 
 /** Our Services: an in-place slide-over above the stage, showing services only. */
 export function ServicesPanel({ onClose }: { onClose: () => void }) {
@@ -31,6 +32,7 @@ export function ServicesPanel({ onClose }: { onClose: () => void }) {
               <X className="h-5 w-5" aria-hidden /><span className="hidden sm:inline">Close</span>
             </button>
           </div>
+          <PillarsStrip />
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {services.map((s, i) => (
               <motion.li key={s.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.06, duration: 0.5 }}
@@ -50,9 +52,73 @@ export function ServicesPanel({ onClose }: { onClose: () => void }) {
               </motion.li>
             ))}
           </ul>
+          <SourcingGallery />
         </div>
       </motion.div>
     </motion.div>
+  );
+}
+
+const pillarIcons = { procurement: Package, engineering: Cog, construction: HardHat } as const;
+const pillarAnim = { procurement: 'pillar-bob', engineering: 'pillar-spin', construction: 'pillar-nod' } as const;
+
+/** Procurement • Engineering • Construction, in the style of the JCO letterhead bar; each pillar links to its services. */
+function PillarsStrip() {
+  return (
+    <nav aria-label="Our three pillars" className="mb-8">
+      <ul className="flex flex-col items-stretch gap-1 rounded-[22px] bg-navy-950 p-1.5 shadow-panel sm:flex-row sm:items-center sm:justify-between sm:rounded-full">
+        {pillars.map((p, i) => {
+          const Icon = pillarIcons[p.id];
+          return (
+            <li key={p.id} className="flex flex-1 items-center sm:justify-center">
+              {i > 0 && <span aria-hidden className="mx-3 hidden h-2.5 w-2.5 shrink-0 rounded-full bg-flare-orange sm:block" />}
+              <a href={p.href} className="group flex w-full items-center justify-center gap-2.5 rounded-full px-4 py-2.5 font-display text-[15px] font-bold uppercase tracking-[0.06em] text-white transition-colors hover:bg-white/10 focus-visible:bg-white/10 sm:text-[17px]">
+                <Icon aria-hidden className={`h-5 w-5 text-hazard-amber ambient ${pillarAnim[p.id]}`} />
+                {p.label}
+                <ArrowRight aria-hidden className="h-4 w-4 -translate-x-1 text-flare-orange opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100" />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+/** "Equipment we source": photo cards; hover/focus reveals the typical use (always visible on small screens). */
+function SourcingGallery() {
+  return (
+    <section aria-labelledby="sourcing-title" className="mt-14">
+      <p className="eyebrow mb-3 text-steel-blue">Procurement · {sourcing.length} product families</p>
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <h3 id="sourcing-title" className="font-display text-[clamp(1.6rem,2.6vw,2.2rem)] font-bold uppercase leading-tight text-navy">Equipment we source</h3>
+        <a href="#/equipment" className="btn-link">Full equipment catalogue <ArrowRight className="h-4 w-4" aria-hidden /></a>
+      </div>
+      <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {sourcing.map((it, i) => (
+          <motion.li key={it.id} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ delay: (i % 4) * 0.05, duration: 0.45 }}
+            tabIndex={0} aria-label={`${it.title}. Typical use: ${it.typicalUse}`}
+            className="group relative overflow-hidden rounded-[4px] bg-navy-950 shadow-[0_1px_0_rgba(8,24,72,.05)] outline-none focus-visible:ring-2 focus-visible:ring-flare-orange">
+            <Img src={it.image} alt={it.imageAlt} className="aspect-[4/3]" sizes="(min-width:1024px) 270px, 50vw" imgClassName="transition-transform duration-700 group-hover:scale-105 group-focus:scale-105" />
+            <div className="absolute inset-0 hidden bg-gradient-to-t from-navy-950/95 via-navy-950/35 to-transparent sm:block" />
+            <div className="relative p-3 sm:absolute sm:inset-x-0 sm:bottom-0 sm:p-4">
+              <h4 className="font-display text-[15px] font-bold uppercase leading-tight text-white sm:text-[17px]">{it.title}</h4>
+              <p className="mt-1.5 text-[12.5px] leading-snug text-white/85 sm:max-h-0 sm:overflow-hidden sm:opacity-0 sm:transition-all sm:duration-500 sm:group-hover:max-h-32 sm:group-hover:opacity-100 sm:group-focus:max-h-32 sm:group-focus:opacity-100 sm:text-[13.5px]">
+                <span className="font-semibold text-hazard-amber">Typical use: </span>{it.typicalUse}
+              </p>
+            </div>
+          </motion.li>
+        ))}
+        <li className="flex">
+          <a href="#/contact" className="group flex w-full flex-col justify-between gap-4 rounded-[4px] border border-dashed border-steel-blue/40 bg-white/70 p-4 backdrop-blur transition-colors hover:border-flare-orange hover:bg-white sm:p-5">
+            <span className="font-display text-[15px] font-bold uppercase leading-tight text-navy sm:text-[17px]">Need something not listed?</span>
+            <span className="text-[13.5px] leading-snug text-navy/75">Send us the specification, part number or datasheet and we will source it.</span>
+            <span className="btn-link !text-[13px]">Contact us <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden /></span>
+          </a>
+        </li>
+      </ul>
+      <p className="mt-4 text-caption text-brushed-steel">Representative photographs; see Image credits. Typical uses are general industry examples.</p>
+    </section>
   );
 }
 

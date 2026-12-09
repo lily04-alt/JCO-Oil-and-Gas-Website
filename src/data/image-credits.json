@@ -358,5 +358,71 @@
     "license": "Pexels License",
     "credit": "Kindel Media",
     "title": "Engineers Looking on Documents"
+  },
+  "images/sourcing/valves.webp": {
+    "source": "https://unsplash.com/photos/PBhR1Kw1wXk",
+    "license": "Unsplash Licence",
+    "credit": "Sylvain Miklaszewski",
+    "title": "White industrial pipes with red circular valves"
+  },
+  "images/sourcing/flanges.webp": {
+    "source": "https://unsplash.com/photos/Z_VNYN7Z04I",
+    "license": "Unsplash Licence",
+    "credit": "ThisisEngineering",
+    "title": "A close up view of a green machine"
+  },
+  "images/sourcing/pumps.webp": {
+    "source": "https://unsplash.com/photos/mzORX7UtFMk",
+    "license": "Unsplash Licence",
+    "credit": "CAPTAIN NICK",
+    "title": "A large blue machine in a room"
+  },
+  "images/sourcing/compressors.webp": {
+    "source": "https://unsplash.com/photos/69eRcyL73Uk",
+    "license": "Unsplash Licence",
+    "credit": "Jonathan Cooper",
+    "title": "A close up of a machine that is blue"
+  },
+  "images/sourcing/generators.webp": {
+    "source": "https://unsplash.com/photos/8L87M97U8T8",
+    "license": "Unsplash Licence",
+    "credit": "Sergio Martins",
+    "title": "A large white generator next to wall-mounted power inverters"
+  },
+  "images/sourcing/tanks.webp": {
+    "source": "https://unsplash.com/photos/dOsH-6EREiU",
+    "license": "Unsplash Licence",
+    "credit": "Energie-portal.sk",
+    "title": "Large industrial storage tanks under a clear blue sky"
+  },
+  "images/sourcing/instrumentation.webp": {
+    "source": "https://unsplash.com/photos/eLaCt0BRQvU",
+    "license": "Unsplash Licence",
+    "credit": "Miguel Ángel Padriñán Alba",
+    "title": "Pressure gauges and valves"
+  },
+  "images/sourcing/hydraulics.webp": {
+    "source": "https://unsplash.com/photos/E3mqhLHvfP8",
+    "license": "Unsplash Licence",
+    "credit": "Tatiana Zhukova",
+    "title": "A close up view of a yellow machine"
+  },
+  "images/sourcing/lifting.webp": {
+    "source": "https://unsplash.com/photos/0eqs4wjebyc",
+    "license": "Unsplash Licence",
+    "credit": "J.f Manzanero",
+    "title": "A large construction vessel with a crane at sea"
+  },
+  "images/sourcing/fire-safety.webp": {
+    "source": "https://unsplash.com/photos/wNDZ0uSCB5A",
+    "license": "Unsplash Licence",
+    "credit": "Jandira Sonnendeck",
+    "title": "Four fire extinguishers lined up against a green wall"
+  },
+  "images/sourcing/ppe.webp": {
+    "source": "https://unsplash.com/photos/lKqGI7IyBCw",
+    "license": "Unsplash Licence",
+    "credit": "MRC Témiscamingue",
+    "title": "A man in a hard hat and safety gear working"
   }
 }

@@ -92,3 +92,11 @@
   .ambient { animation-duration: 120s !important; animation-iteration-count: infinite !important; }
   .grid-drift.ambient { animation-duration: 60s !important; }
 }
+
+/* Change 5: small animated pillar icons (Services strip). Gentle, and kept slow under reduced motion via .ambient */
+@keyframes pillar-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+@keyframes pillar-spin { to { transform: rotate(360deg); } }
+@keyframes pillar-nod { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-8deg); } }
+.pillar-bob { animation: pillar-bob 2.6s ease-in-out infinite; }
+.pillar-spin { animation: pillar-spin 9s linear infinite; }
+.pillar-nod { animation: pillar-nod 3.2s ease-in-out infinite; transform-origin: 50% 80%; }
