@@ -159,14 +159,14 @@ export default function Home() {
             <h2 id="enquiry-title" className="font-display text-section font-bold uppercase text-white [text-shadow:0_2px_24px_rgba(0,21,65,.5)]">Tell us what you need</h2>
             <p className="mt-3 font-display text-[22px] font-semibold italic text-hazard-amber [text-shadow:0_1px_12px_rgba(0,21,65,.6)]">{company.promise}</p>
             <p className="mt-4 max-w-[520px] text-body text-white/90 [text-shadow:0_1px_12px_rgba(0,21,65,.6)]">Send your RFQ, part numbers or a short description. Enquiries go to the JCO sales team, who reply by email.</p>
-            <dl className="glass-dark mt-7 grid gap-4 rounded-[4px] p-5 text-[15px] text-white/85 sm:p-6">
-              <div className="flex gap-3"><MapPin className="mt-0.5 h-5 w-5 shrink-0 text-hazard-amber" aria-hidden /><div><dt className="sr-only">Head office</dt><dd>{company.addressOneLine}</dd></div></div>
-              <div className="flex gap-3"><Mail className="mt-0.5 h-5 w-5 shrink-0 text-hazard-amber" aria-hidden /><div><dt className="sr-only">Email</dt>
-                <dd><a className="hover:text-hazard-amber" href={`mailto:${company.email}`}>{company.email}</a></dd>
-                <dd><a className="hover:text-hazard-amber" href={`mailto:${company.salesEmail}`}>{company.salesEmail}</a> <span className="text-white/55">(sales)</span></dd></div></div>
-              <div className="flex gap-3"><Phone className="mt-0.5 h-5 w-5 shrink-0 text-hazard-amber" aria-hidden /><div><dt className="sr-only">Phone</dt>
-                <dd className="flex flex-wrap gap-x-4">{company.phones.map((p) => <a key={p.tel} className="hover:text-hazard-amber" href={`tel:${p.tel}`}>{p.display}</a>)}</dd></div></div>
-            </dl>
+            <ul aria-label="Contact details" className="glass-dark mt-7 grid gap-4 rounded-[4px] p-5 text-[15px] text-white/85 sm:p-6">
+              <li className="flex gap-3"><MapPin className="mt-0.5 h-5 w-5 shrink-0 text-hazard-amber" aria-hidden /><div><p>{company.addressOneLine}</p></div></li>
+              <li className="flex gap-3"><Mail className="mt-0.5 h-5 w-5 shrink-0 text-hazard-amber" aria-hidden /><div>
+                <p><a className="hover:text-hazard-amber" href={`mailto:${company.email}`}>{company.email}</a></p>
+                <p><a className="hover:text-hazard-amber" href={`mailto:${company.salesEmail}`}>{company.salesEmail}</a> <span className="text-white/55">(sales)</span></p></div></li>
+              <li className="flex gap-3"><Phone className="mt-0.5 h-5 w-5 shrink-0 text-hazard-amber" aria-hidden /><div>
+                <p className="flex flex-wrap gap-x-4">{company.phones.map((p) => <a key={p.tel} className="hover:text-hazard-amber" href={`tel:${p.tel}`}>{p.display}</a>)}</p></div></li>
+            </ul>
             <a href={company.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn mt-6 border-2 border-flare-orange bg-navy-950 text-white hover:bg-flare-orange">
               <MessageCircle className="h-5 w-5 text-hazard-amber" aria-hidden /> Chat on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
             </a>

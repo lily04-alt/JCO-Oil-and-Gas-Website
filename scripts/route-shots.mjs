@@ -8,7 +8,7 @@ const base = process.env.URL || 'http://127.0.0.1:5173/';
 const out = process.env.OUT || 'before';
 fs.mkdirSync(out, { recursive: true });
 const routes = ['#/', '#/services', ...['procurement', 'maintenance', 'fabrication', 'inspection', 'coating', 'logistics'].map((s) => `#/services/${s}`),
-  ...['who-we-are', 'how-we-work', 'track-record', 'qhse'].map((a) => `#/about/${a}`),
+  ...['who-we-are', 'how-we-work', 'track-record', 'qhse', 'integrity'].map((a) => `#/about/${a}`),
   ...['oil-gas-operators', 'refining-petrochem', 'epc-contractors', 'oilfield-services', 'power-manufacturing'].map((m) => `#/markets/${m}`),
   '#/equipment', '#/contact', '#/quote', '#/credits'];
 const browser = await chromium.launch({ channel: process.env.PW_PATH ? 'msedge' : undefined });
@@ -21,7 +21,7 @@ for (const [label, w, h] of [['desktop', 1440, 900], ['mobile', 390, 844]]) {
     await page.waitForTimeout(r === '#/' ? 3200 : 1800);
     const name = r.replace('#/', '').replace(/\//g, '_') || 'home';
     await page.screenshot({ path: `${out}/${label}-${name}.png` });
-    if (r === '#/') for (const p of ['panel-2', 'panel-3']) {
+    if (r === '#/') for (const p of ['panel-2', 'panel-3', 'panel-4']) {
       await page.evaluate((id) => document.getElementById(id)?.scrollIntoView(), p); await page.waitForTimeout(1600);
       await page.screenshot({ path: `${out}/${label}-home-${p}.png` });
     }
