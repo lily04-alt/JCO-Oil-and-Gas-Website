@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Mail, MapPin, MessageCircle, Phone, Search, ShieldCheck, FileText, Users, Leaf, HardHat } from 'lucide-react';
-import { aboutViews, processSteps } from '../data/about';
+import { ArrowRight, Mail, MapPin, MessageCircle, Phone, Scale, Search, ShieldCheck, FileText, Users, Leaf, HardHat } from 'lucide-react';
+import { aboutViews, giftsTest, integrityPoints, integrityView, processSteps } from '../data/about';
 import { marketById, markets } from '../data/markets';
 import { serviceById, services, type ServiceId } from '../data/services';
 import { mandates, mandateStats, mandatesDisclosure } from '../data/mandates';
@@ -14,7 +14,8 @@ import { NotFound } from './Services';
 
 /* ---------------- About ---------------- */
 export function AboutView({ view }: { view: string }) {
-  const v = aboutViews.find((x) => x.id === view) ?? aboutViews[0];
+  const tabs = [...aboutViews, integrityView];
+  const v = tabs.find((x) => x.id === view) ?? tabs[0];
   return (
     <Layer label={v.title} routeKey={v.id} crumbs={[{ label: 'Home', href: '#/' }, { label: 'About JCO' }, { label: v.title }]}>
       <header className="max-w-[860px]">
@@ -22,7 +23,7 @@ export function AboutView({ view }: { view: string }) {
         <h1 className="mt-3 font-display text-section font-bold uppercase text-navy">{v.title}</h1>
       </header>
       <div role="tablist" aria-label="About sections" className="mt-7 flex gap-2 overflow-x-auto pb-1">
-        {aboutViews.map((t) => (
+        {tabs.map((t) => (
           <a key={t.id} role="tab" aria-selected={t.id === v.id} href={`#/about/${t.id}`}
             className={`whitespace-nowrap rounded-[3px] border px-4 py-2.5 text-[14px] font-semibold uppercase tracking-[0.06em] transition ${t.id === v.id ? 'border-navy bg-navy text-white' : 'border-cloud-steel bg-white text-navy hover:border-navy'}`}>{t.title}</a>
         ))}
@@ -32,6 +33,7 @@ export function AboutView({ view }: { view: string }) {
         {v.id === 'how-we-work' && <HowWeWork />}
         {v.id === 'track-record' && <TrackRecord />}
         {v.id === 'qhse' && <Qhse />}
+        {v.id === 'integrity' && <Integrity />}
       </div>
     </Layer>
   );
@@ -173,6 +175,49 @@ function Qhse() {
         <FileText className="mt-0.5 h-5 w-5 shrink-0 text-steel-blue" aria-hidden />
         <p className="text-[15px] text-navy/85">Formal QHSE policy, certifications and registrations (e.g. NUPRC / NCDMB, ISO) <strong>{TO_CONFIRM}</strong>. Certifications appear here only once documents are supplied.</p>
       </div>
+      <a href="#/about/integrity" className="group mt-4 flex items-center justify-between gap-4 rounded-[4px] border border-cloud-steel bg-white p-5 transition hover:border-flare-orange">
+        <span className="flex items-start gap-3"><Scale className="mt-0.5 h-5 w-5 shrink-0 text-flare-orange" aria-hidden /><span className="text-[15px] text-navy/85"><strong className="text-navy">Integrity &amp; Governance:</strong> our anti-bribery, gifts and political-neutrality commitments.</span></span>
+        <ArrowRight className="h-4 w-4 shrink-0 text-flare-orange transition-transform group-hover:translate-x-1" aria-hidden />
+      </a>
+    </div>
+  );
+}
+
+function Integrity() {
+  const policyMail = `mailto:${company.email}?subject=${encodeURIComponent('Request: JCO Anti-Bribery and Corruption Policy')}&body=${encodeURIComponent('Hello JCO,\n\nPlease send me a copy of your Anti-Bribery and Corruption Policy.\n\nName:\nCompany:\n')}`;
+  return (
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
+      <div>
+        <p className="max-w-[760px] text-body text-navy/85">JCO Oil and Gas Services Limited holds a strict zero-tolerance position on bribery, corruption and fraud. These are the public commitments from our Anti-Bribery, Corruption and Fraud policy, which applies to our employees and shareholders, and to the consultants, suppliers, contractors and agencies we work with.</p>
+        <ul className="mt-7 grid gap-4 sm:grid-cols-2">
+          {integrityPoints.map((p, i) => (
+            <li key={p.id} className={`rounded-[4px] border border-cloud-steel bg-white p-6 ${i === 0 ? 'sm:col-span-2 border-l-4 border-l-flare-orange' : ''}`}>
+              <span className="font-mono text-[12px] text-steel-blue">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="mt-2 font-display text-[22px] font-bold uppercase leading-tight text-navy">{p.title}</h3>
+              <p className="mt-2 text-[15.5px] leading-relaxed text-navy/80">{p.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
+        <div className="rounded-[4px] bg-navy-950 p-6 text-white shadow-panel">
+          <p className="eyebrow text-hazard-amber">The gifts test</p>
+          <p className="mt-3 text-[15px] text-white/85">Before any gift or hospitality is offered or accepted, ask:</p>
+          <ol className="mt-4 space-y-3">
+            {giftsTest.map((q, i) => (
+              <li key={q} className="flex gap-3 text-[15px] text-white/90"><span className="font-mono text-hazard-amber">{i + 1}</span>{q}</li>
+            ))}
+          </ol>
+          <p className="mt-5 border-t border-white/15 pt-4 text-[14.5px] text-white/85">If the answer to any question is <strong className="text-hazard-amber">yes</strong>, it must not be offered or accepted.</p>
+        </div>
+        <div className="rounded-[4px] border border-cloud-steel bg-white p-6">
+          <FileText className="h-6 w-6 text-flare-orange" aria-hidden />
+          <h3 className="mt-3 font-display text-[20px] font-bold uppercase text-navy">Request our policy</h3>
+          <p className="mt-2 text-[15px] text-navy/80">Clients and suppliers can ask for the full policy, or raise a concern in confidence, by email.</p>
+          <a href={policyMail} className="btn-primary mt-4 !py-3"><Mail className="h-4 w-4" aria-hidden /> Request our policy</a>
+          <p className="mt-3 break-all text-caption text-brushed-steel">{company.email}</p>
+        </div>
+      </aside>
     </div>
   );
 }

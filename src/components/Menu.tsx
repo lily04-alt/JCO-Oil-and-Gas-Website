@@ -15,6 +15,7 @@ export default function Menu({ onClose }: { onClose: () => void }) {
     { href: '#/equipment', label: 'Products & Equipment Catalogue', sub: `${equipmentCategories.length} categories` },
     { href: '#/about/track-record', label: 'Project Activity', sub: '2025–2026 records' },
     { href: '#/about/qhse', label: 'QHSE Commitment', sub: 'Quality · Health · Safety · Environment' },
+    { href: '#/about/integrity', label: 'Integrity & Governance', sub: 'Anti-bribery · Gifts · Reporting' },
     { href: '#/contact', label: 'Contact Details', sub: 'Lagos office, email, map' },
     ...(features.careers ? [{ href: '#/careers', label: 'Careers', sub: '' }] : []),
   ];
