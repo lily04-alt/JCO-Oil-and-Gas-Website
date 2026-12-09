@@ -72,3 +72,11 @@
   .flow { stroke-dasharray: none; opacity: .35; }
   .glint { display: none; }
 }
+
+/* Official logo: one-off arc-style wipe-in and droplet glow on load (artwork itself untouched) */
+@keyframes logo-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes logo-drop { 0% { opacity: 0; transform: scale(.4); } 45% { opacity: .9; transform: scale(1.15); } 100% { opacity: 0; transform: scale(1.6); } }
+.logo-intro__img { animation: logo-wipe 1.1s cubic-bezier(.65, 0, .35, 1) .15s both; }
+.logo-intro__glow { position: absolute; left: 76%; top: 6%; width: 18%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(248, 168, 8, .85) 0%, rgba(248, 104, 8, .35) 45%, rgba(248, 104, 8, 0) 72%);
+  mix-blend-mode: screen; opacity: 0; animation: logo-drop 1.4s ease-out 1.05s 1 both; }
