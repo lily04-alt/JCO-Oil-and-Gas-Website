@@ -18,7 +18,7 @@ export function Img({ src, alt, className = '', sizes = '(min-width: 1024px) 33v
           className={`h-full w-full object-cover ${imgClassName}`}
         />
       ) : (
-        <div role="img" aria-label={alt} className="flex h-full w-full items-center justify-center bg-[linear-gradient(rgba(42,143,199,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(42,143,199,.12)_1px,transparent_1px)] bg-[size:20px_20px]">
+        <div role="img" aria-label={alt} className="flex h-full w-full items-center justify-center bg-[linear-gradient(rgba(59, 111, 208,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(59, 111, 208,.12)_1px,transparent_1px)] bg-[size:20px_20px]">
           <span className="eyebrow text-brushed-steel">Image pending</span>
         </div>
       )}

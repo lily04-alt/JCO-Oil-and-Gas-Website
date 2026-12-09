@@ -247,10 +247,10 @@ function Choice({ id, label, options, value, onChange, error }: { id: string; la
 
 /** Animated blueprint scene: valve, pump and flange line drawings drawing in, RFQ cards, supply lines. */
 function QuoteBackdrop() {
-  const s = '#2A8FC7';
+  const s = '#3B6FD0';
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden bg-[linear-gradient(160deg,#EEF2F5,#D6DEE6)]">
-      <div className="absolute inset-0" style={{ backgroundImage: 'linear-gradient(rgba(42,143,199,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(42,143,199,.10) 1px,transparent 1px)', backgroundSize: '28px 28px' }} />
+      <div className="absolute inset-0" style={{ backgroundImage: 'linear-gradient(rgba(59, 111, 208,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(59, 111, 208,.10) 1px,transparent 1px)', backgroundSize: '28px 28px' }} />
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke={s} strokeWidth="1.4">
         {/* gate valve */}
         <g transform="translate(150 560)" opacity=".7">
@@ -275,7 +275,7 @@ function QuoteBackdrop() {
         </g>
         {/* supply lines */}
         {['M0 420 H420 Q440 420 440 440 V520 Q440 540 460 540 H900', 'M1600 360 H1180 Q1160 360 1160 380 V600 Q1160 620 1140 620 H700', 'M300 0 V180 Q300 200 320 200 H700'].map((d, i) => (
-          <g key={i}><path d={d} strokeOpacity=".25" /><path d={d} stroke="#E8611A" strokeWidth="2.2" className="flow" style={{ ['--t' as string]: `${8 + i * 2}s`, ['--d' as string]: `${-i * 3}s` }} /></g>
+          <g key={i}><path d={d} strokeOpacity=".25" /><path d={d} stroke="#F86808" strokeWidth="2.2" className="flow" style={{ ['--t' as string]: `${8 + i * 2}s`, ['--d' as string]: `${-i * 3}s` }} /></g>
         ))}
       </svg>
       {/* RFQ document cards */}

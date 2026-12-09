@@ -105,7 +105,7 @@ export default function Stage({ paused }: { paused: boolean }) {
           </div>
         ))}
         {/* daylight grade: lift + cool haze for the bright-noon mood */}
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(214,226,238,.18)_0%,rgba(238,242,245,0)_40%,rgba(14,42,71,.12)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(214,226,238,.18)_0%,rgba(238,242,245,0)_40%,rgba(8, 24, 72,.12)_100%)]" />
       </div>
 
       {atmo && !reduced && (
@@ -129,7 +129,7 @@ export default function Stage({ paused }: { paused: boolean }) {
         {FLOW_PATHS.map((d, i) => (
           <g key={i}>
             <path d={d} fill="none" stroke="url(#pipeFade)" strokeWidth="1" />
-            <path d={d} fill="none" stroke={i % 2 ? '#F2B200' : '#E8611A'} strokeWidth="2.2" strokeLinecap="round" className="flow" style={{ ['--t' as string]: `${7 + i * 1.7}s`, ['--d' as string]: `${-i * 2.3}s`, filter: 'drop-shadow(0 0 4px rgba(242,178,0,.8))' }} />
+            <path d={d} fill="none" stroke={i % 2 ? '#F8A808' : '#F86808'} strokeWidth="2.2" strokeLinecap="round" className="flow" style={{ ['--t' as string]: `${7 + i * 1.7}s`, ['--d' as string]: `${-i * 2.3}s`, filter: 'drop-shadow(0 0 4px rgba(248, 168, 8,.8))' }} />
           </g>
         ))}
       </svg>
@@ -153,14 +153,14 @@ export default function Stage({ paused }: { paused: boolean }) {
       {/* supply-chain HUD */}
       <div ref={hudRef} className="absolute bottom-6 right-6 hidden lg:block xl:bottom-10 xl:right-24">
         <svg width="460" height="70" viewBox="0 0 460 70" className="overflow-visible">
-          <line x1="12" y1="20" x2="448" y2="20" stroke="#2A8FC7" strokeOpacity=".35" strokeWidth="1" className="draw" style={{ ['--len' as string]: 440 }} />
-          <line x1="12" y1="20" x2={12 + (436 / 3) * live} y2="20" stroke="#2A8FC7" strokeWidth="1.6" style={{ transition: 'all 1s cubic-bezier(.65,0,.35,1)' }} />
+          <line x1="12" y1="20" x2="448" y2="20" stroke="#3B6FD0" strokeOpacity=".35" strokeWidth="1" className="draw" style={{ ['--len' as string]: 440 }} />
+          <line x1="12" y1="20" x2={12 + (436 / 3) * live} y2="20" stroke="#3B6FD0" strokeWidth="1.6" style={{ transition: 'all 1s cubic-bezier(.65,0,.35,1)' }} />
           {hudNodes.map((n, i) => {
             const x = 12 + (436 / 3) * i;
             const on = i <= live;
             return (
               <g key={n} style={{ transition: 'opacity .6s' }}>
-                <rect x={x - 6} y={14} width="12" height="12" transform={`rotate(45 ${x} 20)`} fill={i === live ? '#F2B200' : on ? '#2A8FC7' : '#081B30'} stroke="#2A8FC7" strokeWidth="1" className={i === live ? 'blink' : ''} />
+                <rect x={x - 6} y={14} width="12" height="12" transform={`rotate(45 ${x} 20)`} fill={i === live ? '#F8A808' : on ? '#3B6FD0' : '#05143F'} stroke="#3B6FD0" strokeWidth="1" className={i === live ? 'blink' : ''} />
                 <text x={x} y="50" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10.5" letterSpacing="1.4" fill={on ? '#fff' : 'rgba(255,255,255,.55)'}>{n}</text>
                 <text x={x} y="64" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9" fill="rgba(255,255,255,.45)">0{i + 1}</text>
               </g>
@@ -170,7 +170,7 @@ export default function Stage({ paused }: { paused: boolean }) {
       </div>
 
       {/* readability scrims behind text zones */}
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,27,48,.78)_0%,rgba(14,42,71,.55)_34%,rgba(14,42,71,.12)_62%,rgba(14,42,71,0)_80%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5, 20, 63,.78)_0%,rgba(8, 24, 72,.55)_34%,rgba(8, 24, 72,.12)_62%,rgba(8, 24, 72,0)_80%)]" />
       <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-navy-950/60 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-navy-950/55 to-transparent" />
     </div>

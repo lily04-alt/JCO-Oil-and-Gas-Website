@@ -44,7 +44,7 @@ export default function Home() {
               <span className="h-px w-10 bg-hazard-amber" aria-hidden />
               Lagos, Nigeria · Industrial Services &amp; Procurement
             </p>
-            <h1 id="hero-title" className="font-display text-hero font-bold uppercase text-white [text-shadow:0_2px_30px_rgba(5,17,31,.35)]">
+            <h1 id="hero-title" className="font-display text-hero font-bold uppercase text-white [text-shadow:0_2px_30px_rgba(0, 21, 65,.35)]">
               {HEADLINE.split(' ').map((w, i) => (
                 <span key={i} className="mask mr-[0.22em]"><span className={/Equipment,|Supplies|Project|Support\./.test(w) ? 'text-white' : ''}>{w}</span></span>
               ))}
@@ -128,8 +128,8 @@ export default function Home() {
         <div className="container-x">
           <div data-reveal className="mb-8 max-w-[760px] sm:mb-10">
             <p className="eyebrow mb-4 text-hazard-amber">03 · Target Markets &amp; Industries</p>
-            <h2 id="markets-title" className="font-display text-section font-bold uppercase text-white [text-shadow:0_2px_24px_rgba(5,17,31,.5)]">Where our procurement and project support applies</h2>
-            <p className="mt-4 max-w-[620px] text-body text-white/90 [text-shadow:0_1px_12px_rgba(5,17,31,.6)]">Oil and gas is our primary market. We also serve adjacent industrial sectors with the same sourcing, maintenance, fabrication and inspection capability.</p>
+            <h2 id="markets-title" className="font-display text-section font-bold uppercase text-white [text-shadow:0_2px_24px_rgba(0, 21, 65,.5)]">Where our procurement and project support applies</h2>
+            <p className="mt-4 max-w-[620px] text-body text-white/90 [text-shadow:0_1px_12px_rgba(0, 21, 65,.6)]">Oil and gas is our primary market. We also serve adjacent industrial sectors with the same sourcing, maintenance, fabrication and inspection capability.</p>
           </div>
           <ul data-stagger className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {markets.map((m) => (

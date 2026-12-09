@@ -51,20 +51,20 @@ export default function Layer({ children, crumbs, backLabel = 'Back to Home', ba
 }
 
 export function BlueprintBackdrop({ dark = false }: { dark?: boolean }) {
-  const line = dark ? 'rgba(42,143,199,.10)' : 'rgba(31,78,121,.07)';
+  const line = dark ? 'rgba(59, 111, 208,.10)' : 'rgba(29, 60, 138,.07)';
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       <div className="absolute inset-0" style={{ backgroundImage: `linear-gradient(${line} 1px, transparent 1px), linear-gradient(90deg, ${line} 1px, transparent 1px)`, backgroundSize: '32px 32px' }} />
       <div className="absolute inset-0" style={{ backgroundImage: `linear-gradient(${line} 1px, transparent 1px), linear-gradient(90deg, ${line} 1px, transparent 1px)`, backgroundSize: '160px 160px' }} />
       <svg className="absolute -right-24 top-24 h-[420px] w-[420px] opacity-60" viewBox="0 0 200 200">
-        <g className="spin-slow" fill="none" stroke={dark ? '#2A8FC7' : '#1F4E79'} strokeOpacity=".22" strokeWidth=".6"><Gear r={70} teeth={18} /></g>
+        <g className="spin-slow" fill="none" stroke={dark ? '#3B6FD0' : '#1D3C8A'} strokeOpacity=".22" strokeWidth=".6"><Gear r={70} teeth={18} /></g>
       </svg>
       <svg className="absolute -left-16 bottom-10 h-[260px] w-[260px] opacity-60" viewBox="0 0 200 200">
-        <g className="spin-rev" fill="none" stroke={dark ? '#F2B200' : '#5F6E7D'} strokeOpacity=".22" strokeWidth=".7"><Gear r={60} teeth={12} /></g>
+        <g className="spin-rev" fill="none" stroke={dark ? '#F8A808' : '#5F6E7D'} strokeOpacity=".22" strokeWidth=".7"><Gear r={60} teeth={12} /></g>
       </svg>
       <svg className="absolute inset-x-0 bottom-0 h-40 w-full" viewBox="0 0 1600 160" preserveAspectRatio="none">
-        <path d="M0 120 H520 Q540 120 540 100 V70 Q540 50 560 50 H1600" fill="none" stroke={dark ? '#2A8FC7' : '#1F4E79'} strokeOpacity=".18" />
-        <path d="M0 120 H520 Q540 120 540 100 V70 Q540 50 560 50 H1600" fill="none" stroke="#E8611A" strokeWidth="2" className="flow" style={{ ['--t' as string]: '9s' }} />
+        <path d="M0 120 H520 Q540 120 540 100 V70 Q540 50 560 50 H1600" fill="none" stroke={dark ? '#3B6FD0' : '#1D3C8A'} strokeOpacity=".18" />
+        <path d="M0 120 H520 Q540 120 540 100 V70 Q540 50 560 50 H1600" fill="none" stroke="#F86808" strokeWidth="2" className="flow" style={{ ['--t' as string]: '9s' }} />
       </svg>
     </div>
   );

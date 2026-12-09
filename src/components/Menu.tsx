@@ -22,12 +22,12 @@ export default function Menu({ onClose }: { onClose: () => void }) {
       initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}>
       <div className="absolute inset-0 bg-navy-950" />
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0" style={{ backgroundImage: 'linear-gradient(rgba(42,143,199,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(42,143,199,.12) 1px,transparent 1px)', backgroundSize: '40px 40px' }} />
-        <svg className="absolute -right-32 -top-20 h-[620px] w-[620px]" viewBox="0 0 200 200"><g className="spin-slow" fill="none" stroke="#2A8FC7" strokeOpacity=".35" strokeWidth=".5"><Gear r={72} teeth={22} /></g></svg>
-        <svg className="absolute bottom-[-60px] right-[28%] h-[300px] w-[300px]" viewBox="0 0 200 200"><g className="spin-rev" fill="none" stroke="#F2B200" strokeOpacity=".3" strokeWidth=".7"><Gear r={60} teeth={14} /></g></svg>
+        <div className="absolute inset-0" style={{ backgroundImage: 'linear-gradient(rgba(59, 111, 208,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(59, 111, 208,.12) 1px,transparent 1px)', backgroundSize: '40px 40px' }} />
+        <svg className="absolute -right-32 -top-20 h-[620px] w-[620px]" viewBox="0 0 200 200"><g className="spin-slow" fill="none" stroke="#3B6FD0" strokeOpacity=".35" strokeWidth=".5"><Gear r={72} teeth={22} /></g></svg>
+        <svg className="absolute bottom-[-60px] right-[28%] h-[300px] w-[300px]" viewBox="0 0 200 200"><g className="spin-rev" fill="none" stroke="#F8A808" strokeOpacity=".3" strokeWidth=".7"><Gear r={60} teeth={14} /></g></svg>
         <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none">
           {['M0 760 H600 Q620 760 620 740 V640 Q620 620 640 620 H1600', 'M0 820 H900 Q920 820 920 800 V780 Q920 760 940 760 H1600'].map((d, i) => (
-            <g key={i}><path d={d} stroke="#2A8FC7" strokeOpacity=".3" /><path d={d} stroke={i ? '#F2B200' : '#E8611A'} strokeWidth="2" className="flow" style={{ ['--t' as string]: `${7 + i * 3}s` }} /></g>
+            <g key={i}><path d={d} stroke="#3B6FD0" strokeOpacity=".3" /><path d={d} stroke={i ? '#F8A808' : '#F86808'} strokeWidth="2" className="flow" style={{ ['--t' as string]: `${7 + i * 3}s` }} /></g>
           ))}
         </svg>
       </div>
